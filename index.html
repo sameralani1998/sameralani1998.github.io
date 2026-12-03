@@ -580,6 +580,13 @@
       .x-cert__meta dt { padding-right: 14px; font: var(--weight-regular) var(--size-caption)/1.6 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-grey); }
       .x-cert__meta dd { overflow-wrap: anywhere; }
       .x-cert .x-case__ctas { margin-top: auto; padding-top: 18px; gap: 10px; }
+      #certificates .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      @media (max-width: 760px) {
+        #certificates .cards { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        .x-cert__thumb { width: min(100%, 260px); }
+      }
+      .x-cert__meta { grid-template-columns: minmax(8.5em, max-content) minmax(0, 1fr); }
+      .x-cert__meta dd { overflow-wrap: break-word; word-break: normal; }
       @media (max-width: 599px) {
         .x-cert, .x-cert > * { min-width: 0; max-width: 100%; }
         .x-cert .x-case__ctas .x-btn { flex: 1 1 100%; width: 100%; justify-content: center; }
