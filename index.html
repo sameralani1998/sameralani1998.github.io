@@ -1571,6 +1571,9 @@
         var W = 0, H = 0, dpr = 1, scale = 1;
         var nodes = [], pulses = [];
         var raf = 0, last = 0, running = false, pSm = 0, spawnAcc = 0;
+        var baseN = 0, age = 0, GROW = 240, MAXX = 3; /* grows to 3x the starting nodes over ~4 min of viewing */
+        function target() { return Math.round(baseN * Math.min(MAXX, 1 + (MAXX - 1) * age / GROW)); }
+        function addNode(f) { nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28, f: f }); }
         var A = "224,160,64", S = "255,226,160";
 
         function sprite(rgb, size) {
@@ -1596,8 +1599,10 @@
           scale = Math.sqrt((W * H) / (1440 * 900));
           var n = Math.max(119, Math.min(187, Math.round((W * H) / 8235)));
           nodes.forEach(function (d) { d.x *= W / oldW; d.y *= H / oldH; });
-          while (nodes.length < n) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28 });
-          if (nodes.length > n) { nodes.length = n; pulses = []; }
+          baseN = n;
+          var tn = target();
+          while (nodes.length < tn) addNode(1);
+          if (nodes.length > tn) { nodes.length = tn; pulses = []; }
         }
 
         function progress() {
@@ -1629,8 +1634,11 @@
           last = now;
           pSm += (progress() - pSm) * Math.min(1, dt * 4);
           var p = pSm;
+          age += dt;
+          if (nodes.length < target()) addNode(0);
+          var growth = nodes.length / Math.max(1, baseN);
           var dist = (55 + 125 * p) * scale;
-          var linkA = 0.12 + 0.6 * p;
+          var linkA = (0.12 + 0.6 * p) * Math.pow(growth, -0.35);
           var nodeA = 0.3 + 0.7 * p;
           var haloR = (14 - 10 * p) * Math.max(0.8, scale);
           var core = 1.1 + 0.7 * p;
@@ -1639,6 +1647,7 @@
 
           for (var i = 0; i < nodes.length; i++) {
             var d = nodes[i];
+            if (d.f < 1) d.f = Math.min(1, d.f + dt / 1.6);
             d.x += d.vx * dt; d.y += d.vy * dt;
             if (d.x < -20) d.x = W + 20; else if (d.x > W + 20) d.x = -20;
             if (d.y < -20) d.y = H + 20; else if (d.y > H + 20) d.y = -20;
@@ -1651,23 +1660,30 @@
             for (var j = i + 1; j < nodes.length; j++) {
               var b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, q = dx * dx + dy * dy;
               if (q > d2) continue;
-              var k = 1 - Math.sqrt(q) / dist;
+              var k = (1 - Math.sqrt(q) / dist) * Math.min(a.f, b.f);
               ctx.strokeStyle = "rgba(" + A + "," + (linkA * k * k).toFixed(3) + ")";
               ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             }
           }
 
           var t = now / 1000;
-          ctx.globalAlpha = nodeA * (0.55 - 0.3 * p);
+          var hA = nodeA * (0.55 - 0.3 * p);
           for (i = 0; i < nodes.length; i++) {
+            ctx.globalAlpha = hA * nodes[i].f;
             var hr = haloR * (0.85 + 0.15 * Math.sin(t * 0.8 + nodes[i].ph));
             ctx.drawImage(halo, nodes[i].x - hr, nodes[i].y - hr, hr * 2, hr * 2);
           }
           ctx.globalAlpha = 1;
           ctx.fillStyle = "rgba(" + A + "," + nodeA.toFixed(3) + ")";
           ctx.beginPath();
-          for (i = 0; i < nodes.length; i++) { ctx.moveTo(nodes[i].x + core, nodes[i].y); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); }
+          for (i = 0; i < nodes.length; i++) { if (nodes[i].f < 1) continue; ctx.moveTo(nodes[i].x + core, nodes[i].y); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); }
           ctx.fill();
+          for (i = 0; i < nodes.length; i++) {
+            if (nodes[i].f >= 1) continue;
+            ctx.globalAlpha = nodes[i].f;
+            ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); ctx.fill();
+          }
+          ctx.globalAlpha = 1;
 
           spawnAcc += dt * (0.35 + 3.2 * p);
           while (spawnAcc >= 1) {
