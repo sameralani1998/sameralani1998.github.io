@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samer Al-Ani · Clarity for complex business questions</title>
+    <meta name="description" content="Samer Al-Ani brings clarity to complex business questions, turning POS, panel and survey data into a clear direction for decisions and strategy." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-0.4 -0.4 12.8 12.8%22%3E%3Cpath d=%22M0.3,3 V0.3 H3 M9,0.3 H11.7 V3 M11.7,9 V11.7 H9 M3,11.7 H0.3 V9%22 fill=%22none%22 stroke=%22%235fae2a%22 stroke-width=%220.6%22/%3E%3Cg transform=%22translate(1.6,3)%22%3E%3Cpath d=%22M0.7,0 H4 V1 H1 V2.5 H3.3 L4,3.2 V5.3 L3.3,6 H0 V5 H3 V3.5 H0.7 L0,2.8 V0.7 Z%22 fill=%22%230a0a0a%22/%3E%3Cg transform=%22translate(4.8,0)%22%3E%3Cpath d=%22M0,6 V0.7 L0.7,0 H3.3 L4,0.7 V6 H3 V1 H1 V6 Z%22 fill=%22%230a0a0a%22 fill-rule=%22evenodd%22/%3E%3Cpath d=%22M1,3 H3 V4 H1 Z%22 fill=%22%230a0a0a%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* The resume's palette: white, black, greys and one green; square edges. */
+      :root {
+        color-scheme: light;
+        --text-primary: #0a0a0a;
+        --text-secondary: #555;
+        --text-tertiary: #888;
+        --text-primary-on: #ffffff;
+        --text-secondary-on: #888;
+        --fill-primary: #0a0a0a;
+        --fill-primary-on: #ffffff;
+        --fill-tertiary: #f7f7f7;
+        --fill-segment: #0a0a0a;
+        --fill-system-green: #3d5f22;
+        --fill-system-orange: #3d5f22;
+        --stroke-system-orange: rgb(61 95 34 / 0.18);
+        --stroke-primary: #e5e5e5;
+        --stroke-secondary: #e5e5e5;
+        --hover-wash: rgb(10 10 10 / 0.05);
+        --r-s: 0px; --r-m: 0px; --r-l: 0px; --r-xl: 0px; --r-pill: 0px;
+        --x-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --x-green: #3d5f22;
+        --x-green-lt: #7fbf4a;
+        --x-grey: #555;
+        --x-cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      }
+      :focus-visible { outline-color: var(--x-green); border-radius: 0; }
+
+      /* Mono labels and figures */
+      .x-label { grid-column: 1 / -1; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-green); display: flex; align-items: center; gap: 10px; }
+      .x-label::after { content: ""; flex: 1; height: 1px; background: var(--stroke-secondary); }
+      .x-mono { font-family: var(--x-mono); font-variant-numeric: tabular-nums; }
+
+      /* Nav */
+      .x-nav { position: sticky; top: 0; z-index: 20; margin: -12px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); background: rgb(255 255 255 / 0.94); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); border-bottom: 1px solid var(--stroke-secondary); }
+      .x-nav__in { max-width: calc(var(--page-max) - 2 * var(--gutter)); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+      .x-nav__logo { display: flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); }
+      .x-nav__logo img { height: 26px; width: auto; }
+      .x-nav__logo .x-nav__mark { display: none; height: 30px; }
+      .x-nav__links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+      .x-nav__links a { display: flex; align-items: center; min-height: var(--tap); padding: 0 12px; font: var(--weight-regular) var(--size-caption)/1 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+      .x-nav__links a:hover { color: var(--text-primary); border-bottom-color: var(--x-green); }
+      @media (max-width: 599px) {
+        .x-nav__logo .x-nav__full { display: none; }
+        .x-nav__logo .x-nav__mark { display: block; }
+        .x-nav__links a { padding: 0 8px; letter-spacing: 0.04em; }
+      }
+
+      /* Hero */
+      .x-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: clamp(48px, 8vw, 104px) clamp(20px, 4vw, 48px) clamp(32px, 5vw, 56px); border: 1px solid var(--stroke-secondary); background-color: var(--fill-primary-on); clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); margin-top: 16px; }
+      .x-hero h1 { font: var(--weight-medium) clamp(40px, 7vw, 76px)/1.02 var(--sans); letter-spacing: -0.03em; margin-top: 18px; }
+      .x-hero__title { margin-top: 14px; font: var(--weight-regular) var(--size-small)/1.4 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-green); }
+      .x-hero__lede { margin-top: 28px; max-width: 34ch; font: var(--weight-regular) clamp(19px, 2.2vw, 24px)/1.35 var(--sans); }
+      .x-hero__lede--head { max-width: 20ch; font: var(--weight-medium) clamp(26px, 3.4vw, 38px)/1.12 var(--sans); letter-spacing: -0.02em; }
+      .x-hero__lede--next { margin-top: 14px; max-width: 40ch; font-size: clamp(17px, 1.8vw, 20px); }
+      .x-hero__sub { margin-top: 14px; max-width: 52ch; color: var(--text-secondary); font-size: var(--size-prose); }
+      .x-hero__ctas { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-hero__copy, .x-hero__viz { position: relative; }
+      .x-hero__copy > img { height: 40px; width: auto; }
+      /* Decorative frame: dashed outline and green corner marks, offset outside the hero box. */
+      .x-frame { position: relative; margin-top: 16px; padding: 12px; }
+      .x-frame > .x-hero { margin-top: 0; }
+      .x-frame::before { content: ""; position: absolute; inset: 0; border: 1px dashed #cfcfcf; clip-path: polygon(30px 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%, 0 30px); pointer-events: none; }
+      .x-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+        background:
+          linear-gradient(var(--x-green), var(--x-green)) right top / 16px 2px no-repeat,
+          linear-gradient(var(--x-green), var(--x-green)) right top / 2px 16px no-repeat,
+          linear-gradient(var(--x-green), var(--x-green)) left bottom / 16px 2px no-repeat,
+          linear-gradient(var(--x-green), var(--x-green)) left bottom / 2px 16px no-repeat; }
+      @media (max-width: 599px) { .x-frame { padding: 8px; } }
+
+      /* Framework flow: POS + Panel -> Insight -> Strategy */
+      .x-flow { margin: 0; display: grid; gap: 0; }
+      .x-flow__head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 12px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-grey); }
+      .x-flow__head span:last-child { color: var(--x-green); }
+      .x-flow__inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .x-node { display: grid; align-content: start; gap: 6px; padding: 14px; background: var(--fill-primary-on); border: 1px solid var(--text-primary); clip-path: var(--x-cut); }
+      .x-node__tag { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-green); }
+      .x-node__q { font: var(--weight-medium) var(--size-body)/1.25 var(--sans); color: var(--text-primary); }
+      .x-node ul { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 3px; }
+      .x-node li { position: relative; padding-left: 12px; font-size: var(--size-small); line-height: 1.35; color: var(--text-secondary); }
+      .x-node li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--x-green); }
+      .x-node__src { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--stroke-secondary); font: var(--weight-regular) var(--size-caption)/1.4 var(--x-mono); color: var(--x-grey); }
+      .x-node--insight { background: var(--fill-tertiary); }
+      .x-node--insight p:last-child { font-size: var(--size-small); color: var(--text-secondary); }
+      .x-node--out { background: var(--x-green); border-color: var(--x-green); }
+      .x-node--out .x-node__tag { color: #d6ebc4; }
+      .x-node--out .x-node__q { color: #ffffff; }
+      .x-node--out ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+      .x-node--out li { color: #ffffff; }
+      .x-node--out li::before { background: #ffffff; }
+      /* Converging connector: two stems join, one arrow down */
+      .x-merge { position: relative; height: 40px; }
+      .x-merge::before { content: ""; position: absolute; top: 0; left: calc(100% / 6 - 3px); right: calc(100% / 6 - 3px); height: 16px; border: 1.5px solid var(--text-primary); border-top: 0; }
+      .x-merge::after, .x-arrow::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 12px; height: 8px; margin-left: -6px; background: var(--text-primary); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+      .x-merge i, .x-arrow i { position: absolute; left: 50%; width: 1.5px; margin-left: -0.75px; background: var(--text-primary); }
+      .x-merge i { top: 0; bottom: 7px; }
+      .x-arrow { position: relative; height: 30px; }
+      .x-arrow i { top: 0; bottom: 7px; }
+      .x-arrow--go i { background: var(--x-green); }
+      .x-arrow--go::after { background: var(--x-green); }
+      .x-flow__cap { margin-top: 12px; text-align: center; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-grey); }
+      .x-flow__cap b { font-weight: var(--weight-regular); color: var(--x-green); }
+      .x-plus { display: none; }
+      .x-flow__body { display: grid; }
+      @media (max-width: 899px) { .x-hero { grid-template-columns: 1fr; } .x-flow { max-width: 560px; } }
+      /* Desktop: Question, then the three sources stacked, bracket into Insight, arrow into Strategy, all on one centre line */
+      @media (min-width: 900px) {
+        #framework .head { grid-template-columns: minmax(0, 1fr); }
+        #framework .head__sub { justify-self: start; text-align: left; }
+        .x-flow { max-width: none; }
+        .x-flow__body { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 48px minmax(0, 1fr) 40px minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; }
+        .x-node--ask { grid-column: 1; grid-row: 2; }
+        .x-arrow--ask { grid-column: 2; grid-row: 2; height: auto; }
+        .x-flow__inputs { grid-column: 3; grid-row: 1 / -1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 16px; }
+        .x-merge { grid-column: 4; grid-row: 1 / -1; height: auto; }
+        .x-merge::before { top: calc((100% - 32px) / 6 - 0.75px); bottom: calc((100% - 32px) / 6 - 0.75px); left: 0; right: auto; width: 50%; height: auto; border: 1.5px solid var(--text-primary); border-left: 0; }
+        .x-merge i, .x-arrow i { top: 50%; bottom: auto; right: 7px; width: auto; height: 1.5px; margin: -0.75px 0 0; }
+        .x-merge i { left: 0; }
+        .x-arrow i { left: 0; }
+        .x-merge::after, .x-arrow::after { left: auto; right: 0; top: 50%; bottom: auto; width: 8px; height: 12px; margin: -6px 0 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+        .x-node--insight { grid-column: 5; grid-row: 2; }
+        .x-arrow--go { grid-column: 6; grid-row: 2; height: auto; }
+        .x-node--out { grid-column: 7; grid-row: 2; }
+        .x-node--out ul { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+        .x-flow__cap { margin-top: 20px; }
+      }
+
+      /* Headshot: cut corners, thin light-green outline, hard black offset like the cards */
+      .x-hero { grid-template-columns: minmax(0, 1fr) clamp(260px, 26vw, 310px); gap: clamp(32px, 5vw, 64px); }
+      .x-head { margin: 0; position: relative; justify-self: end; width: 100%; }
+      .x-head__shadow { filter: drop-shadow(8px 8px 0 #000000); }
+      .x-head__frame { padding: 2px; background: var(--x-green-lt); clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+      .x-head__frame img { display: block; width: 100%; height: auto; aspect-ratio: 760 / 950; object-fit: cover; object-position: center 30%; background: #2f4a1a; clip-path: polygon(17px 0, 100% 0, 100% calc(100% - 17px), calc(100% - 17px) 100%, 0 100%, 0 17px); }
+      .x-head::before, .x-head::after { content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; }
+      .x-head::before { top: -8px; right: -8px; border-top: 2px solid var(--x-green); border-right: 2px solid var(--x-green); }
+      .x-head::after { bottom: -16px; left: -8px; border-bottom: 2px solid var(--x-green); border-left: 2px solid var(--x-green); }
+      /* Below 900px: name first, a small headshot to its right, then the rest of the intro */
+      @media (max-width: 899px) {
+        .x-hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 0; align-items: start; }
+        .x-hero__copy { display: contents; }
+        .x-hero__copy > * { grid-column: 1 / -1; }
+        .x-hero__copy > .x-label { grid-column: 1; grid-row: 1; }
+        .x-hero__copy > h1 { grid-column: 1; grid-row: 2; }
+        .x-head { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; width: 120px; margin: 8px 8px 16px 0; }
+        .x-head__shadow { filter: drop-shadow(5px 5px 0 #000000); }
+        .x-head__frame img { clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+        .x-head__frame { clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px); }
+      }
+      @media (max-width: 599px) { .x-head { width: 100px; } .x-head::after { bottom: -13px; } .x-hero { column-gap: 16px; } }
+      @media (max-width: 599px) {
+        .x-flow__inputs { grid-template-columns: 1fr; gap: 0; }
+        .x-plus { display: block; text-align: center; padding: 6px 0; font: var(--weight-regular) var(--size-body)/1 var(--x-mono); color: var(--x-green); }
+        .x-merge { height: 30px; }
+        .x-merge::before { display: none; }
+        .x-merge i { top: 0; }
+      }
+
+      .x-btn { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); padding: 0 20px; font: var(--weight-medium) var(--size-small)/1 var(--sans); text-decoration: none; border: 1px solid var(--fill-primary); background: var(--fill-primary-on); color: var(--text-primary); clip-path: var(--x-cut); transition: background var(--dur-quick) ease, color var(--dur-quick) ease; }
+      .x-btn--solid { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-btn--solid:hover { background: var(--x-green); border-color: var(--x-green); }
+      .x-btn:not(.x-btn--solid):hover { background: var(--fill-tertiary); }
+      .x-btn span { font-family: var(--x-mono); }
+
+      /* Number tiles */
+      .x-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--stroke-secondary); border-left: 1px solid var(--stroke-secondary); }
+      .x-tile { display: grid; gap: 10px; padding: 24px clamp(16px, 2.4vw, 28px); border-right: 1px solid var(--stroke-secondary); border-bottom: 1px solid var(--stroke-secondary); }
+      .x-tile__fig { font: var(--weight-regular) clamp(36px, 5vw, 56px)/1 var(--x-mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+      .x-tile__fig b { color: var(--x-green); font-weight: var(--weight-regular); }
+      .x-tile__label { font-size: var(--size-small); color: var(--text-secondary); }
+      .x-tile__label small { display: block; margin-top: 4px; font-size: var(--size-caption); color: var(--text-secondary); }
+      /* Micro-visuals: each one draws what its figure counts, in brand green, with a mono key */
+      .x-mv { display: grid; gap: 6px; }
+      .x-mv__fig { display: flex; align-items: flex-end; gap: 3px; height: 33px; }
+      .x-mv__fig i { display: block; flex: none; }
+      .x-mv__key { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.04em; color: var(--x-green); }
+      .x-mv--years i { width: 16px; height: 8px; background: var(--x-green); }
+      .x-mv--grid i { width: 68px; height: 33px; background: conic-gradient(from 270deg at 5px 5px, var(--x-green) 25%, transparent 0) 0 0 / 7px 7px; }
+      .x-mv--dots i { width: 68px; height: 33px; background: radial-gradient(circle at 2.5px 2.5px, var(--x-green) 2.1px, transparent 2.6px) 0 0 / 7px 7px; }
+      .x-mv--ticks i { width: 118px; height: 33px; background: repeating-linear-gradient(90deg, var(--x-green) 0 1px, transparent 1px 3px) top / 100% 15px no-repeat, repeating-linear-gradient(90deg, var(--x-green) 0 1px, transparent 1px 3px) bottom / 100% 15px no-repeat; }
+      .x-mv--accts i { width: 16px; height: 16px; background: var(--x-green); clip-path: polygon(4px 0, 100% 0, 100% 100%, 0 100%, 0 4px); }
+      .x-mv--slides i { width: 108px; height: 19px; background: conic-gradient(from 270deg at 7px 3px, var(--fill-primary-on) 25%, transparent 0) 1px 1px / 11px 7px, conic-gradient(from 270deg at 9px 5px, var(--x-green) 25%, transparent 0) 0 0 / 11px 7px; }
+      .x-mv__fig i.x-open { background: none; border: 1px dashed var(--x-green); clip-path: none; }
+      /* Figure and label read as one unit; the micro-visual and its icon key sit below them */
+      .x-tile { align-content: start; justify-items: start; gap: 0; }
+      .x-tile__label { margin-top: 8px; }
+      .x-tile .x-mv { margin-top: 16px; width: 100%; }
+      .x-mv__key { display: inline-flex; align-items: center; gap: 6px; }
+      .x-key { display: inline-block; flex: none; background: var(--x-green); }
+      .x-key--block { width: 16px; height: 8px; }
+      .x-key--square { width: 5px; height: 5px; }
+      .x-key--dot { width: 5px; height: 5px; border-radius: 50%; }
+      .x-key--tick { width: 1px; height: 12px; }
+      .x-key--acct { width: 12px; height: 12px; clip-path: polygon(3px 0, 100% 0, 100% 100%, 0 100%, 0 3px); }
+      .x-key--frame { width: 10px; height: 6px; background: none; box-shadow: inset 0 0 0 1px var(--x-green); }
+      @media (max-width: 599px) {
+        .x-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .x-tile { padding: 18px 14px; }
+        .x-tile__fig { font-size: clamp(28px, 8vw, 34px); }
+        .x-tile__label { margin-top: 6px; }
+        .x-mv--grid i, .x-mv--dots i { max-width: 100%; }
+        .x-mv--ticks i, .x-mv--slides i { width: 100%; max-width: 108px; }
+      }
+
+      /* Case study */
+      .x-case { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px 48px; align-items: start; }
+      .x-case h3 { font: var(--weight-medium) clamp(26px, 3.4vw, 38px)/1.1 var(--sans); letter-spacing: -0.02em; }
+      .x-case__date { margin-top: 10px; font: var(--weight-regular) var(--size-small)/1.3 var(--x-mono); color: var(--text-secondary); }
+      .x-case__summary { margin-top: 20px; font-size: var(--size-prose); line-height: 1.5; max-width: 60ch; }
+      .x-case__aside { display: grid; gap: 12px; padding-top: 6px; }
+      .x-case__aside dl { margin: 0; display: grid; grid-template-columns: auto 1fr; border-top: 1px solid var(--stroke-secondary); }
+      .x-case__aside dt, .x-case__aside dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--stroke-secondary); font-size: var(--size-small); }
+      .x-case__aside dt { padding-right: 16px; font: var(--weight-regular) var(--size-caption)/1.6 var(--x-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--x-grey); }
+      @media (max-width: 899px) { .x-case { grid-template-columns: 1fr; } }
+      .x-case--next { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--stroke-primary); }
+      .x-case__top { display: grid; gap: 14px; scroll-margin-top: 80px; }
+      .x-case__top .x-case__date { margin-top: -4px; }
+      .x-case .x-case__summary { margin-top: 6px; }
+      .x-pq { margin-top: 6px; max-width: 40ch; padding: 4px 0 4px 20px; border-left: 3px solid var(--x-green); font: var(--weight-medium) clamp(20px, 2.6vw, 28px)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--text-primary); }
+      .x-pq span { display: block; margin-bottom: 8px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-green); }
+      .x-case__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+      .x-btn--lg { min-height: 56px; padding: 0 28px; font-size: var(--size-body); }
+      @media (max-width: 599px) { .x-case__ctas .x-btn--lg { flex: 1 1 100%; justify-content: center; } }
+
+      /* Progression strip */
+      .x-path { margin-top: 24px; }
+      /* Career timeline: six chamfered green nodes on a line; one detail panel below (desktop), all inline (phone) */
+      .x-tl { position: relative; display: grid; margin-top: 18px; }
+      .x-tl__tabs { display: contents; }
+      .x-tl__tab { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; min-height: var(--tap); padding: 0 6px 14px; border: 0; background: none; color: var(--text-secondary); text-align: center; cursor: pointer; font: inherit; }
+      .x-tl__node { display: block; width: 14px; height: 14px; margin: 15px 0 6px; background: var(--x-green); clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); transition: transform var(--dur-quick) ease, background var(--dur-quick) ease; }
+      .x-tl__year { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-green); }
+      .x-tl__org { font: var(--weight-medium) var(--size-small)/1.3 var(--sans); color: var(--text-primary); }
+      .x-tl__panel { display: grid; gap: 10px; }
+      .x-tl__where { font: var(--weight-medium) var(--size-body)/1.3 var(--sans); color: var(--text-primary); }
+      .x-tl__role { font: var(--weight-regular) var(--size-caption)/1.4 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-grey); }
+      .x-tl__panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+      .x-tl__panel li { position: relative; padding-left: 14px; font-size: var(--size-small); line-height: 1.45; color: var(--text-secondary); }
+      .x-tl__panel li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--x-green); }
+      .x-tl__go { justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--x-green); text-underline-offset: 3px; }
+      .x-tl__go:hover { color: var(--x-green); }
+      @media (min-width: 900px) {
+        .x-tl { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        .x-tl::before { content: ""; position: absolute; top: 21px; left: calc(100% / 12); right: calc(100% / 12); height: 2px; background: var(--stroke-primary); box-shadow: inset 0 0 0 1px rgb(61 95 34 / 0.25); }
+        .x-tl__tab { grid-row: 1; }
+        .x-tl__tab:hover .x-tl__org, .x-tl__tab[aria-selected="true"] .x-tl__org { color: var(--x-green); }
+        .x-tl__tab:hover .x-tl__node { transform: scale(1.2); }
+        .x-tl__tab[aria-selected="true"] .x-tl__node { transform: scale(1.45); background: var(--fill-primary); box-shadow: none; }
+        .x-tl__tab[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 14px; height: 8px; margin-left: -7px; background: var(--fill-tertiary); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+        .x-tl__tab:focus-visible { outline-offset: -2px; }
+        .x-tl__panel { grid-row: 2; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 8px 32px; padding: 22px clamp(18px, 2.4vw, 28px); background: var(--fill-tertiary); clip-path: var(--x-cut); }
+        .x-tl__panel:not(.is-on) { display: none; }
+        .x-tl__panel > div { display: grid; gap: 6px; }
+        .x-tl__panel ul { grid-row: 1 / span 2; grid-column: 2; }
+      }
+      @media (max-width: 899px) {
+        .x-tl { grid-template-columns: minmax(0, 1fr); padding-left: 2px; }
+        .x-tl::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 2px; background: var(--stroke-primary); }
+        .x-tl__tab { justify-items: start; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; padding: 0; text-align: left; cursor: default; pointer-events: none; }
+        .x-tl__node { grid-row: 1 / span 2; margin: 3px 0 0; }
+        .x-tl__panel { padding: 8px 0 24px 28px; }
+        .x-tl__panel:last-child { padding-bottom: 0; }
+        .x-tl__where { display: none; }
+        #tl-t1 { order: 1; } #tl-p1 { order: 2; }
+        #tl-t2 { order: 3; } #tl-p2 { order: 4; }
+        #tl-t3 { order: 5; } #tl-p3 { order: 6; }
+        #tl-t4 { order: 7; } #tl-p4 { order: 8; }
+        #tl-t5 { order: 9; } #tl-p5 { order: 10; }
+        #tl-t6 { order: 11; } #tl-p6 { order: 12; padding-bottom: 0; }
+        .x-tl__tab:last-child .x-tl__node { background: var(--fill-primary); }
+      }
+
+      .x-sub { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+
+      .x-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+      .x-tags .pill { padding: 4px 10px; font-size: var(--size-caption); }
+      .x-tags .pill.x-on { background: var(--fill-primary); color: var(--text-primary-on); }
+
+
+      /* Gallery */
+      .x-gal { margin-top: 14px; }
+      .x-gal__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+      .x-gal__nav { display: flex; gap: 6px; }
+      .x-gal__nav button, .x-lb__btn { width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 1px solid var(--stroke-secondary); background: var(--fill-primary-on); color: var(--text-primary); font: var(--weight-regular) 18px/1 var(--x-mono); cursor: pointer; }
+      .x-gal__nav button:hover { border-color: var(--fill-primary); }
+      .x-gal__track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #888 transparent; }
+      .x-gal__item { flex: 0 0 min(82%, 520px); scroll-snap-align: start; margin: 0; }
+      .x-gal__item button { display: block; width: 100%; padding: 0; border: 1px solid var(--stroke-secondary); background: var(--fill-tertiary); cursor: zoom-in; }
+      .x-gal__item button:hover { border-color: var(--fill-primary); }
+      .x-gal__item img { width: 100%; aspect-ratio: 2200 / 1238; object-fit: cover; }
+      .x-gal__item figcaption { display: flex; gap: 10px; margin-top: 10px; font-size: var(--size-small); color: var(--text-secondary); }
+      .x-gal__item figcaption span { font-family: var(--x-mono); color: var(--x-green); }
+
+      /* Case study 02: short labels stay whole; containers wrap between them */
+      .x-nw { white-space: nowrap; }
+      #case-02 .x-btn, #gallery-02 .x-gal__pos, .x-cs02 dt { white-space: nowrap; }
+      #case-02 .x-case__ctas .x-btn { flex: 0 1 auto; }
+      #gallery-02 .x-gal__bar > .x-sub { min-width: 0; }
+      #gallery-02 .x-gal__item img { display: block; height: auto; aspect-ratio: 2934 / 1650; object-fit: contain; background: #ffffff; }
+      .x-cs02 dd { min-width: 0; overflow-wrap: break-word; }
+      .x-cs02 .x-tags .pill { max-width: 100%; }
+      @media (max-width: 599px) { #case-02 .x-case__ctas .x-btn--lg { flex: 1 1 100%; } }
+
+      /* Case study 03: embedded video */
+      .x-video { position: relative; margin: 14px 0 0; border: 1px solid var(--stroke-secondary); background: #000000; color: #ffffff; }
+      .x-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000000; color: #ffffff; }
+      .x-video video a { color: #ffffff; }
+      .x-video__poster { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: #000000; cursor: pointer; }
+      .x-video__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+      .x-video__poster span { position: relative; display: grid; place-items: center; width: 72px; height: 72px; padding-left: 4px; background: var(--x-green); color: #ffffff; font: var(--weight-regular) 26px/1 var(--sans); clip-path: var(--x-cut); transition: transform var(--dur-quick) ease; }
+      .x-video__poster:hover span { transform: scale(1.06); }
+      .x-video__poster:focus-visible { outline: 2px solid var(--x-green-lt); outline-offset: -4px; }
+      .x-video__poster[hidden] { display: none; }
+      .x-video + .x-case__ctas { margin-top: 14px; margin-bottom: 8px; }
+
+      /* Case details: collapsed drop-down under each gallery or video */
+      .x-det { margin-top: 4px; border-top: 1px solid var(--x-green); border-bottom: 1px solid var(--stroke-secondary); interpolate-size: allow-keywords; }
+      .x-det > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 2px; list-style: none; cursor: pointer; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary); -webkit-tap-highlight-color: transparent; }
+      .x-det > summary::-webkit-details-marker { display: none; }
+      .x-det > summary:hover { color: var(--x-green); }
+      .x-det > summary:focus-visible { outline: 2px solid var(--x-green); outline-offset: 2px; }
+      .x-det__lbl b { font-weight: var(--weight-regular); color: var(--x-green); }
+      .x-det__chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--stroke-secondary); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); color: var(--x-green); }
+      .x-det__chev::before { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--dur-quick) var(--ease-out), margin var(--dur-quick) var(--ease-out); }
+      .x-det[open] .x-det__chev { background: var(--x-green); color: #ffffff; border-color: var(--x-green); }
+      .x-det[open] .x-det__chev::before { transform: rotate(-135deg); margin-top: 4px; }
+      .x-det__body { display: grid; gap: 20px; padding: 8px 0 24px; }
+      .x-det__body .x-case__date { margin-top: 0; }
+      .x-det::details-content { block-size: 0; overflow: hidden; transition: block-size 260ms var(--ease-out), content-visibility 260ms allow-discrete; }
+      .x-det[open]::details-content { block-size: auto; }
+      @media (prefers-reduced-motion: reduce) { .x-det::details-content, .x-det__chev::before { transition: none; } }
+
+      .x-lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(10 10 10 / 0.94); color: var(--text-primary-on); }
+      .x-lb[open] { display: grid; grid-template-rows: auto 1fr auto; }
+      .x-lb::backdrop { background: rgb(10 10 10 / 0.6); }
+      .x-lb__top, .x-lb__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px var(--gutter); }
+      .x-lb__top p, .x-lb__foot p { font: var(--weight-regular) var(--size-small)/1.3 var(--x-mono); color: #ffffff; }
+      .x-lb__top p span { color: var(--x-green-lt); }
+      .x-lb__stage { display: grid; place-items: center; min-height: 0; padding: 0 var(--gutter); }
+      .x-lb__stage img { max-width: 100%; max-height: 100%; object-fit: contain; background: #ffffff; }
+      .x-lb__btn { background: transparent; color: #ffffff; border-color: rgb(255 255 255 / 0.3); }
+      .x-lb__btn:hover { border-color: var(--x-green-lt); color: var(--x-green-lt); }
+      .x-lb__foot { justify-content: center; }
+      .x-lb :focus-visible { outline-color: var(--x-green-lt); }
+
+      /* Toolkit */
+      .x-kit { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--stroke-secondary); }
+      .x-kit dt, .x-kit dd { margin: 0; padding: 18px 0; border-bottom: 1px solid var(--stroke-secondary); }
+      .x-kit dt { font: var(--weight-regular) var(--size-caption)/2 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-green); }
+      .x-kit dd .x-tags { margin-top: 0; }
+      @media (max-width: 599px) { .x-kit { grid-template-columns: 1fr; } .x-kit dt { padding-bottom: 0; border-bottom: 0; } .x-kit dd { padding-top: 8px; } }
+
+      .x-role { margin-top: 2px; font-weight: var(--weight-medium); }
+      .x-role + .x-role { margin-top: 0; }
+      .x-co { font: var(--type-heading); }
+      .x-desc { margin-top: 8px !important; color: var(--text-secondary); }
+      .timeline__what ul { margin-top: 10px; }
+
+      /* Contact */
+      .x-contact { margin-top: 24px; padding: clamp(40px, 7vw, 88px) clamp(20px, 4vw, 48px) 28px; background: var(--fill-primary); color: #ffffff; clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); scroll-margin-top: 80px; background-image: radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1.2px); background-size: 16px 16px; }
+      .x-contact > img { height: 30px; width: auto; }
+      .x-contact .x-label { color: var(--x-green-lt); margin-top: 40px; }
+      .x-contact .x-label::after { background: rgb(255 255 255 / 0.16); }
+      .x-contact h2 { margin-top: 18px; font: var(--weight-medium) clamp(40px, 7vw, 80px)/1.02 var(--sans); letter-spacing: -0.03em; }
+      .x-contact h2 b { color: var(--x-green-lt); font-weight: var(--weight-medium); }
+      .x-contact__links { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgb(255 255 255 / 0.16); }
+      .x-contact__links a { display: grid; gap: 8px; padding: 22px 0; color: #ffffff; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+      .x-contact__links a + a { padding-left: 24px; border-left: 1px solid rgb(255 255 255 / 0.16); }
+      .x-contact__links small { font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #b3b3b3; }
+      .x-contact__links strong { font: var(--weight-regular) clamp(17px, 2.2vw, 24px)/1.3 var(--sans); overflow-wrap: anywhere; }
+      .x-contact__links a:hover strong { color: var(--x-green-lt); }
+      .x-contact__foot { margin-top: 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); color: #b3b3b3; }
+      .x-contact__foot a { color: #b3b3b3; display: inline-flex; align-items: center; min-height: var(--tap); margin: -14px 0; }
+      .x-contact__foot a:hover { color: #ffffff; }
+      @media (max-width: 599px) { .x-contact__links { grid-template-columns: 1fr; } .x-contact__links a + a { padding-left: 0; border-left: 0; } }
+
+      /* Deep green page with a fine grid and faint circuit traces; white chamfered cards on hard black block shadows.
+         The white sits on a clipped ::before so the drop-shadow on the card follows the cut corners. */
+      html { background: #2f4a1a; }
+      body {
+        background-color: #2f4a1a;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' fill='none' stroke='%237fbf4a' stroke-opacity='0.2' stroke-width='1'%3E%3Cpath d='M0 96H120L144 120H236'/%3E%3Ccircle cx='240' cy='120' r='3.5'/%3E%3Cpath d='M480 312H384L360 288H304'/%3E%3Ccircle cx='300' cy='288' r='3.5'/%3E%3Cpath d='M96 480V404L120 380V334'/%3E%3Ccircle cx='120' cy='330' r='3.5'/%3E%3Cpath d='M380 0V36L404 60H480'/%3E%3Cpath d='M364 168H444V220L432 232H352V180Z'/%3E%3Cpath d='M36 216H92V250L84 258H28V224Z'/%3E%3Cpath d='M214 404V390H228M272 438V452H258'/%3E%3Cpath d='M190 20V8H202M470 470V458'/%3E%3C/svg%3E"),
+          linear-gradient(rgb(127 191 74 / 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(127 191 74 / 0.07) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 0, #3d5f22, transparent 70%);
+        background-size: 480px 480px, 24px 24px, 24px 24px, 100% 900px;
+        background-repeat: repeat, repeat, repeat, no-repeat;
+      }
+      .x-frame::before { border-color: rgb(127 191 74 / 0.35); }
+      .x-frame::after { opacity: 0.55; }
+      .x-frame::after {
+        background:
+          linear-gradient(#ffffff, #ffffff) right top / 16px 2px no-repeat,
+          linear-gradient(#ffffff, #ffffff) right top / 2px 16px no-repeat,
+          linear-gradient(#ffffff, #ffffff) left bottom / 16px 2px no-repeat,
+          linear-gradient(#ffffff, #ffffff) left bottom / 2px 16px no-repeat; }
+      /* Cards carry their own white and cut corners; the block shadow sits on a wrapper so the clip doesn't cut it off */
+      .x-shadow { filter: drop-shadow(8px 8px 0 #000000); }
+      .x-shadow--lt { filter: drop-shadow(8px 8px 0 var(--x-green-lt)); }
+      .x-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
+      .page { gap: 24px; }
+      .main { gap: 24px; }
+      .x-hero { margin-top: 0; border: 0; background-color: #ffffff; clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); }
+      .x-path, .x-cards > .section { position: relative; background-color: #ffffff; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 48px); border-top: 0; }
+      .x-path { margin-top: 0; }
+      .x-shadow--lt > .x-contact { margin-top: 0; }
+      @media (max-width: 599px) {
+        .x-shadow { filter: drop-shadow(5px 5px 0 #000000); }
+        .x-shadow--lt { filter: drop-shadow(5px 5px 0 var(--x-green-lt)); }
+        .page, .main, .x-cards { gap: 18px; }
+        .x-path, .x-cards > .section { padding: 28px 16px; }
+      }
+
+      /* Selected work: each case study in its own off-white chamfered sub-card with a green tab and top bar */
+      .x-casecard { --pad: clamp(16px, 3.2vw, 40px); --cut: 14px; position: relative; padding: 0 var(--pad) clamp(20px, 3vw, 40px); background: #d3dacb; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); scroll-margin-top: 80px; }
+      .x-casecard::before { content: ""; position: absolute; inset: 1px; background: #f5f7f3; clip-path: polygon(calc(var(--cut) - 0.6px) 0, 100% 0, 100% calc(100% - var(--cut) + 0.6px), calc(100% - var(--cut) + 0.6px) 100%, 0 100%, 0 calc(var(--cut) - 0.6px)); }
+      .x-casecard::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--x-green); }
+      .x-casecard > * { position: relative; }
+      :where(.x-casecard > * + *) { margin-top: clamp(20px, 2.4vw, 28px); }
+      #work > .x-casecard + .x-casecard { margin-top: clamp(30px, 4.5vw, 48px); }
+      .x-casecard__tab { display: inline-flex; align-items: baseline; gap: 8px; margin: 0 0 0 calc(-1 * var(--pad)); padding: 12px 16px 10px calc(var(--pad) + 2px); background: var(--x-green); color: #ffffff; font: var(--weight-bold) var(--size-small)/1 var(--x-mono); letter-spacing: 0.12em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+      .x-casecard__tab b { font: inherit; font-size: var(--size-heading); letter-spacing: 0.02em; }
+      .x-casecard .x-tags .pill:not(.x-on) { background: #ffffff; box-shadow: inset 0 0 0 1px var(--stroke-secondary); }
+      .x-casecard .x-det { border-bottom-color: #d3dacb; }
+      @media (max-width: 599px) { .x-casecard { --cut: 10px; } }
+      .x-quote { grid-column: 1 / -1; margin: 4px 0 8px; padding: 2px 0 2px 16px; border-left: 2px solid var(--x-green); max-width: 52ch; }
+      .x-quote blockquote { margin: 0; font: var(--weight-medium) var(--size-heading)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--text-primary); }
+      .x-quote figcaption { margin-top: 8px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-grey); }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="x-nav">
+        <div class="x-nav__in">
+          <a class="x-nav__logo" href="#top" aria-label="Samer Al-Ani, back to top">
+            <img class="x-nav__full" src="logo-dark.svg" alt="Samer Al-Ani" />
+            <img class="x-nav__mark" src="mark-dark.svg" alt="" />
+          </a>
+          <nav class="x-nav__links" aria-label="Sections">
+            <a href="#framework">How I work</a>
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#toolkit">Toolkit</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="x-frame">
+        <div class="x-shadow">
+        <section class="x-hero" aria-labelledby="name">
+          <div class="x-hero__copy">
+            <p class="x-label">00 / Portfolio</p>
+            <h1 id="name">Samer Al-Ani</h1>
+            <p class="x-hero__title">Business decisions · Analytics · Strategy</p>
+            <p class="x-hero__lede x-hero__lede--head">I bring clarity to complex questions.</p>
+            <p class="x-hero__lede x-hero__lede--next">Even when the problem isn't clear, I know how to ask the right questions to state it well, then turn data into a clear direction for business decisions and strategy.</p>
+            <p class="x-hero__sub">5+ years in CPG consumer and shopper insights. I start with the right question, work through POS, panel and survey data to what’s happening, who’s buying and why, and turn it into a clear direction teams can act on.</p>
+            <div class="x-hero__ctas">
+              <a class="x-btn x-btn--solid" href="#work">View featured work <span aria-hidden="true">→</span></a>
+              <a class="x-btn" href="mailto:sameralani@gmail.com">Get in touch</a>
+            </div>
+          </div>
+          <figure class="x-head x-hero__viz">
+            <div class="x-head__shadow"><div class="x-head__frame"><img src="headshot.jpg" alt="Samer Al-Ani" width="760" height="950" /></div></div>
+          </figure>
+        </section>
+        </div>
+        </div>
+
+        <div class="x-shadow x-cards">
+        <section class="x-path" aria-labelledby="path-h">
+          <p class="x-sub" id="path-h">Progression · from college to today</p>
+          <div class="x-tl">
+            <div class="x-tl__tabs" role="tablist" aria-label="Career timeline">
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t1" aria-controls="tl-p1" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2019</span><span class="x-tl__org">Coca-Cola case</span></button>
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t2" aria-controls="tl-p2" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2020–22</span><span class="x-tl__org">Circana</span></button>
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t3" aria-controls="tl-p3" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2023</span><span class="x-tl__org">Cross Court Analytics</span></button>
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t4" aria-controls="tl-p4" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2024–25</span><span class="x-tl__org">SPINS</span></button>
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t5" aria-controls="tl-p5" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2025</span><span class="x-tl__org">Category analytics case</span></button>
+              <button class="x-tl__tab" type="button" role="tab" id="tl-t6" aria-controls="tl-p6" aria-selected="true" tabindex="0"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2025–now</span><span class="x-tl__org">Nordic Naturals</span></button>
+            </div>
+            <div class="x-tl__panel" role="tabpanel" id="tl-p1" aria-labelledby="tl-t1">
+              <div><p class="x-tl__where">Coca-Cola (Qatar)</p><p class="x-tl__role">Marketing Intern · Campaign case</p></div>
+              <ul>
+                <li>Co-built and pitched an integrated marketing campaign to Coca-Cola region managers for QJ Storm.</li>
+                <li>Grounded it in a consumer survey, a blind taste test vs. Mountain Dew, and consumer interviews.</li>
+              </ul>
+              <a class="x-tl__go" href="#case-04">See case study →</a>
+            </div>
+            <div class="x-tl__panel" role="tabpanel" id="tl-p2" aria-labelledby="tl-t2">
+              <div><p class="x-tl__where">Circana</p><p class="x-tl__role">Account Associate · Consumer panel analytics</p></div>
+              <ul>
+                <li>Answered food and beverage brand teams’ questions with consumer panel analyses.</li>
+                <li>Managed 5+ accounts worth $375,000+ a year.</li>
+                <li>Co-created a $50,000 consumer cohort analysis; presented 30+ decks.</li>
+              </ul>
+            </div>
+            <div class="x-tl__panel" role="tabpanel" id="tl-p3" aria-labelledby="tl-t3">
+              <div><p class="x-tl__where">Cross Court Analytics</p><p class="x-tl__role">Analyst · Sports analytics dashboard</p></div>
+              <ul>
+                <li>Wrangled heavily nested JSON match files in R into a clean model.</li>
+                <li>Built an interactive Tableau dashboard of pro squash playstyles: 100+ matches, 130,000+ shots.</li>
+              </ul>
+              <a class="x-tl__go" href="#case-03">See case study →</a>
+            </div>
+            <div class="x-tl__panel" role="tabpanel" id="tl-p4" aria-labelledby="tl-t4">
+              <div><p class="x-tl__where">SPINS</p><p class="x-tl__role">Client Insights Senior Analyst · POS category reviews</p></div>
+              <ul>
+                <li>Delivered 120+ fast-turn projects for 50+ brands.</li>
+                <li>Led 80+ scoping calls with brand teams.</li>
+                <li>Built the data story that won one brand placement in 5+ new retailers.</li>
+              </ul>
+            </div>
+            <div class="x-tl__panel" role="tabpanel" id="tl-p5" aria-labelledby="tl-t5">
+              <div><p class="x-tl__where">Plant-based yogurt, Retailer X</p><p class="x-tl__role">Senior Category Analyst · Interview case</p></div>
+              <ul>
+                <li>Diagnosed what’s driving plant-based yogurt growth from Nielsen POS (Total US Food, L52W).</li>
+                <li>Recommended a starter assortment in a 5-slide sell-in story.</li>
+              </ul>
+              <a class="x-tl__go" href="#case-02">See case study →</a>
+            </div>
+            <div class="x-tl__panel is-on" role="tabpanel" id="tl-p6" aria-labelledby="tl-t6">
+              <div><p class="x-tl__where">Nordic Naturals</p><p class="x-tl__role">Senior Marketing Analyst · Pricing &amp; growth</p></div>
+              <ul>
+                <li>Designed and owns monthly KPI reporting for the executive leadership team.</li>
+                <li>Informed a 7% price increase through elasticity analysis and competitive benchmarking.</li>
+                <li>Sized the Amazon growth opportunity and led an Omega-3 innovation assessment.</li>
+              </ul>
+              <a class="x-tl__go" href="#case-01">See case study →</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="numbers" aria-labelledby="numbers-h">
+          <div class="head">
+            <p class="x-label">01 / By the numbers</p>
+            <h2 id="numbers-h">The work behind the clarity.</h2>
+          </div>
+          <div class="x-tiles">
+            <div class="x-tile"><span class="x-tile__fig">5<b>+</b></span><span class="x-tile__label">Years in CPG insights</span><span class="x-mv x-mv--years"><span class="x-mv__fig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="x-open"></i></span><span class="x-mv__key"><span class="x-key x-key--block" role="img" aria-label="1 block"></span>= 1 year</span></span></div>
+            <div class="x-tile"><span class="x-tile__fig">250<b>+</b></span><span class="x-tile__label">Analyses delivered and presented<small>Excel reports, PowerPoint decks and written reports, from fast-turn projects at Nordic Naturals and NPD Group to case work</small></span><span class="x-mv x-mv--grid"><span class="x-mv__fig" aria-hidden="true"><i></i></span><span class="x-mv__key"><span class="x-key x-key--square" role="img" aria-label="1 square"></span>= 5 analyses</span></span></div>
+            <div class="x-tile"><span class="x-tile__fig">50<b>+</b></span><span class="x-tile__label">Brands supported</span><span class="x-mv x-mv--dots"><span class="x-mv__fig" aria-hidden="true"><i></i></span><span class="x-mv__key"><span class="x-key x-key--dot" role="img" aria-label="1 dot"></span>= 1 brand</span></span></div>
+            <div class="x-tile"><span class="x-tile__fig">80<b>+</b></span><span class="x-tile__label">Scoping calls led with brand teams</span><span class="x-mv x-mv--ticks"><span class="x-mv__fig" aria-hidden="true"><i></i></span><span class="x-mv__key"><span class="x-key x-key--tick" role="img" aria-label="1 tick"></span>= 1 call</span></span></div>
+            <div class="x-tile"><span class="x-tile__fig"><b>$</b>375K<b>+</b></span><span class="x-tile__label">Annual account revenue managed at Circana</span><span class="x-mv x-mv--accts"><span class="x-mv__fig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="x-open"></i></span><span class="x-mv__key"><span class="x-key x-key--acct" role="img" aria-label="1 block"></span>= 1 account (5+)</span></span></div>
+            <div class="x-tile"><span class="x-tile__fig">30<b>+</b></span><span class="x-tile__label">Decks presented to stakeholders</span><span class="x-mv x-mv--slides"><span class="x-mv__fig" aria-hidden="true"><i></i></span><span class="x-mv__key"><span class="x-key x-key--frame" role="img" aria-label="1 frame"></span>= 1 deck</span></span></div>
+          </div>
+        </section>
+
+        <section class="section" id="framework" aria-labelledby="framework-h">
+          <div class="head">
+            <p class="x-label">02 / How I work</p>
+            <figure class="x-quote">
+              <blockquote><p>“A problem well stated is a problem half solved.”</p></blockquote>
+              <figcaption>— Charles F. Kettering</figcaption>
+            </figure>
+            <h2 id="framework-h">From complex questions to clear decisions</h2>
+            <p class="head__sub">Start with the right question, find the data that answers it, and turn it into a direction a team can act on.</p>
+          </div>
+          <figure class="x-flow" aria-label="How I work: first frame the right question. Then POS data shows what is being bought, panel data shows who is buying it, and surveys show what shoppers say. Together they explain why it is happening, which leads to a strategy for what to do about it.">
+            <p class="x-flow__head"><span>How I work</span><span>Question → decision</span></p>
+            <div class="x-flow__body">
+            <div class="x-node x-node--ask">
+              <p class="x-node__tag">01 · Question</p>
+              <p class="x-node__q">What are we really asking</p>
+              <ul><li>Frame the right question</li><li>Scope it with the team</li><li>Pick the data that answers it</li></ul>
+            </div>
+            <div class="x-arrow x-arrow--ask" aria-hidden="true"><i></i></div>
+            <div class="x-flow__inputs">
+              <div class="x-node">
+                <p class="x-node__tag">02 · POS data</p>
+                <p class="x-node__q">What is being bought</p>
+                <ul><li>Sales &amp; share</li><li>Price &amp; promo</li><li>Distribution</li></ul>
+                <p class="x-node__src"><span class="x-nw">SPINS · Circana ·</span> <span class="x-nw">Nielsen · Stackline</span></p>
+              </div>
+              <p class="x-plus" aria-hidden="true">+</p>
+              <div class="x-node">
+                <p class="x-node__tag">03 · Panel data</p>
+                <p class="x-node__q">Who is buying it</p>
+                <ul><li>Penetration &amp; loyalty</li><li>Switching</li><li>Shopper demographics</li></ul>
+                <p class="x-node__src">Numerator · Circana panel</p>
+              </div>
+              <p class="x-plus" aria-hidden="true">+</p>
+              <div class="x-node">
+                <p class="x-node__tag">04 · Survey data</p>
+                <p class="x-node__q">What shoppers say</p>
+                <ul><li>Survey design</li><li>Fielding</li></ul>
+                <p class="x-node__src">Numerator</p>
+              </div>
+            </div>
+            <div class="x-merge" aria-hidden="true"><i></i></div>
+            <div class="x-node x-node--insight">
+              <p class="x-node__tag">05 · Insight</p>
+              <p class="x-node__q">Why it’s happening</p>
+              <p>Connect what sells, who buys and what they say.</p>
+            </div>
+            <div class="x-arrow x-arrow--go" aria-hidden="true"><i></i></div>
+            <div class="x-node x-node--out">
+              <p class="x-node__tag">06 · Strategy</p>
+              <p class="x-node__q">What should we do about it</p>
+              <ul><li>Assortment</li><li>Pricing &amp; promo</li><li>Innovation</li><li>Targeting</li></ul>
+            </div>
+            </div>
+            <figcaption class="x-flow__cap">Right question → What → Who → <b>Why</b> → What next</figcaption>
+          </figure>
+        </section>
+
+        <section class="section" id="work" aria-labelledby="work-h">
+          <div class="head">
+            <p class="x-label">03 / Featured work</p>
+            <h2 id="work-h">Selected work</h2>
+            <p class="head__sub">Each case starts with a messy question and ends with a clear answer, from category deep-dives to executive reporting.</p>
+          </div>
+
+          <article class="x-casecard" id="case-01" aria-label="Case study 01">
+          <p class="x-casecard__tab" aria-hidden="true">Case <b>01</b></p>
+          <div class="x-case__top">
+            <p class="x-sub">Case study 01 · Monthly KPI reporting · Anonymized</p>
+            <h3>Monthly Market Performance Report</h3>
+            <p class="x-pq"><span>Primary question</span>How are Brand X and its competitors performing in the category each month, and what’s driving it?</p>
+            <div class="x-case__ctas">
+              <a class="x-btn x-btn--solid x-btn--lg" href="Monthly-Market-Performance-Report-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View slides <span aria-hidden="true">↗</span></a>
+              <a class="x-btn x-btn--lg" href="Monthly-Market-Performance-Report-Samer-Al-Ani.pdf" download>Download PDF <span>· 17 slides</span></a>
+            </div>
+          </div>
+
+          <div class="x-gal" id="gallery">
+            <div class="x-gal__bar">
+              <p class="x-sub">Slide gallery · 10 of 17 · tap to enlarge</p>
+              <div class="x-gal__nav">
+                <p class="x-sub x-gal__pos" id="gal-pos" aria-live="polite" style="align-self: center; margin-right: 6px">01 / 10</p>
+                <button type="button" data-dir="-1" aria-label="Previous slides">←</button>
+                <button type="button" data-dir="1" aria-label="Next slides">→</button>
+              </div>
+            </div>
+            <div class="x-gal__track">
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Title"><img src="mpr-slide-01.jpg" alt="Title slide of the Monthly Market Performance Report" /></button><figcaption><span>01</span>Title</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Key insights &amp; channel scorecard"><img src="mpr-slide-03.jpg" alt="Key insights and channel scorecard slide" loading="lazy" /></button><figcaption><span>03</span>Key insights &amp; channel scorecard</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Quad-week $ share trend"><img src="mpr-slide-04.jpg" alt="Quad-week dollar share trend chart" loading="lazy" /></button><figcaption><span>04</span>Quad-week $ share trend</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Source of volume"><img src="mpr-slide-07.jpg" alt="Source of volume decomposition chart" loading="lazy" /></button><figcaption><span>07</span>Source of volume</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Source of volume trend"><img src="mpr-slide-08.jpg" alt="Source of volume trend chart" loading="lazy" /></button><figcaption><span>08</span>Source of volume trend</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: HH penetration vs. media spend"><img src="mpr-slide-10.jpg" alt="Household penetration against media spend chart" loading="lazy" /></button><figcaption><span>10</span>HH penetration vs. media spend</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: HH penetration by product group"><img src="mpr-slide-11.jpg" alt="Household penetration by product group chart" loading="lazy" /></button><figcaption><span>11</span>HH penetration by product group</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: $/TDP velocity, MULO"><img src="mpr-slide-13.jpg" alt="Dollars per TDP velocity in MULO by top brands" loading="lazy" /></button><figcaption><span>13</span>$/TDP velocity, MULO</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Amazon conversion trend"><img src="mpr-slide-15.jpg" alt="Amazon conversion rate trend chart" loading="lazy" /></button><figcaption><span>15</span>Amazon conversion trend</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Pet weekly sales &amp; Prime Day"><img src="mpr-slide-17.jpg" alt="Pet weekly sales with the Prime Day peak" loading="lazy" /></button><figcaption><span>17</span>Pet weekly sales &amp; Prime Day</figcaption></figure>
+            </div>
+          </div>
+
+          <details class="x-det">
+            <summary><span class="x-det__lbl"><b>Details:</b> audience, approach, skills</span><span class="x-det__chev" aria-hidden="true"></span></summary>
+            <div class="x-det__body">
+          <p class="x-case__date">November 2026</p>
+          <div class="x-case">
+            <p class="x-case__summary">A monthly market performance report I designed and own for the executive leadership team at a VMS (vitamins, minerals &amp; supplements) brand, giving the CEO, CFO, Sales and Marketing one clear view of category and brand performance across channels.</p>
+            <div class="x-case__aside">
+              <dl>
+                <dt>Audience</dt><dd>Executive leadership team (CEO, CFO, Sales, Marketing)</dd>
+                <dt>Category</dt><dd>VMS</dd>
+                <dt>Cadence</dt><dd>Monthly</dd>
+                <dt>Role</dt><dd>Designed and owns it</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div>
+            <p class="x-sub">Methods &amp; data</p>
+            <div class="x-tags">
+              <span class="pill x-on">POS: SPINS powered by Circana (Total US MULO, Natural Channel)</span>
+              <span class="pill x-on">Nielsen specialty grocer</span>
+              <span class="pill x-on">Stackline (Amazon)</span>
+              <span class="pill x-on">Numerator consumer panel</span>
+              <span class="pill">Quad-week share trends</span>
+              <span class="pill">Source-of-volume decomposition (category churn, spend change, brand switching)</span>
+              <span class="pill">Household penetration vs. media spend</span>
+              <span class="pill">$/TDP velocity by top brands</span>
+              <span class="pill">Amazon conversion rate</span>
+              <span class="pill">Excel</span>
+              <span class="pill">PowerPoint</span>
+              <span class="pill">think-cell</span>
+            </div>
+          </div>
+
+          <p class="fineprint">Portfolio sample. Brand, competitor, and category names anonymized and all figures masked. Chart shapes are disguised but directionally accurate; methodology is preserved.</p>
+            </div>
+          </details>
+          </article>
+
+          <article class="x-casecard" id="case-02" aria-label="Case study 02">
+          <p class="x-casecard__tab" aria-hidden="true">Case <b>02</b></p>
+          <div class="x-case__top">
+            <p class="x-sub"><span class="x-nw">Case study 02 ·</span> <span class="x-nw">Category analytics ·</span> <span class="x-nw">Interview case study</span></p>
+            <h3><span class="x-nw">Plant-Based Yogurt:</span> Category Opportunity for <span class="x-nw">Retailer X</span></h3>
+            <p class="x-pq"><span>Primary question</span>What’s happening in plant-based yogurt, and how can Retailer X capitalize on it?</p>
+            <div class="x-case__ctas">
+              <a class="x-btn x-btn--solid x-btn--lg" href="Plant-Based-Yogurt-Case-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View slides <span aria-hidden="true">↗</span></a>
+              <a class="x-btn x-btn--lg" href="Plant-Based-Yogurt-Case-Samer-Al-Ani.pdf" download>Download PDF <span class="x-nw">· 5 slides</span></a>
+            </div>
+          </div>
+
+          <div class="x-gal" id="gallery-02">
+            <div class="x-gal__bar">
+              <p class="x-sub"><span class="x-nw">Slide gallery ·</span> <span class="x-nw">5 of 5 ·</span> <span class="x-nw">tap to enlarge</span></p>
+              <div class="x-gal__nav">
+                <p class="x-sub x-gal__pos" aria-live="polite" style="align-self: center; margin-right: 6px">01 / 5</p>
+                <button type="button" data-dir="-1" aria-label="Previous slides">←</button>
+                <button type="button" data-dir="1" aria-label="Next slides">→</button>
+              </div>
+            </div>
+            <div class="x-gal__track">
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Title"><img src="pby2-slide-1.jpg" alt="Title slide of the plant-based yogurt category case" /></button><figcaption><span>01</span>Title</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Growth &amp; sales decomposition"><img src="pby2-slide-2.jpg" alt="Plant-based yogurt growth and sales change decomposition" loading="lazy" /></button><figcaption><span>02</span>Growth &amp; sales decomposition</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Top 10 flavors trend"><img src="pby2-slide-3.jpg" alt="Top 10 plant-based yogurt flavors trend chart" loading="lazy" /></button><figcaption><span>03</span>Top 10 flavors trend</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Share by yogurt type"><img src="pby2-slide-4.jpg" alt="Sales share by yogurt type: soy, coconut, almond" loading="lazy" /></button><figcaption><span>04</span>Share by yogurt type</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Starter assortment for Retailer X"><img src="pby2-slide-5.jpg" alt="Recommended starter assortment for Retailer X" loading="lazy" /></button><figcaption><span>05</span>Starter assortment for Retailer X</figcaption></figure>
+            </div>
+          </div>
+
+          <details class="x-det">
+            <summary><span class="x-det__lbl"><b>Details:</b> audience, approach, skills</span><span class="x-det__chev" aria-hidden="true"></span></summary>
+            <div class="x-det__body">
+          <div class="x-case x-cs02">
+            <p class="x-case__summary">A <span class="x-nw">take-home</span> case for a Senior Category Analyst interview: diagnose what’s driving growth in <span class="x-nw">plant-based</span> yogurt and recommend how a retailer that doesn’t yet carry the segment should enter it.</p>
+            <div class="x-case__aside">
+              <dl>
+                <dt>Role</dt><dd><span class="x-nw">Senior Category Analyst</span> <span class="x-nw">(interview case)</span></dd>
+                <dt>Audience</dt><dd><span class="x-nw">Retailer category buyer</span></dd>
+                <dt>Data</dt><dd><span class="x-nw">Nielsen,</span> <span class="x-nw">Total US Food,</span> <span class="x-nw">L52W</span></dd>
+                <dt>Deliverable</dt><dd><span class="x-nw">5-slide</span> <span class="x-nw">sell-in story</span></dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="x-cs02">
+            <p class="x-sub">Methods &amp; data</p>
+            <div class="x-tags">
+              <span class="pill x-on"><span class="x-nw">Nielsen POS:</span> <span class="x-nw">Total US Food,</span> <span class="x-nw">L52W</span></span>
+              <span class="pill"><span class="x-nw">POS sales trend</span> <span class="x-nw">vs. year ago</span></span>
+              <span class="pill"><span class="x-nw">Sales change decomposition</span> <span class="x-nw">(units,</span> <span class="x-nw">TDP/distribution,</span> <span class="x-nw">average unit price)</span></span>
+              <span class="pill"><span class="x-nw">Top-10 flavor ranking</span> <span class="x-nw">&amp; growth</span></span>
+              <span class="pill"><span class="x-nw">Sales share by yogurt base</span> <span class="x-nw">(soy, coconut, almond)</span></span>
+              <span class="pill"><span class="x-nw">Assortment recommendation</span> <span class="x-nw">with cannibalization risk</span></span>
+            </div>
+          </div>
+
+          <p class="fineprint">Interview case study. Brand and retailer names anonymized and all figures masked; chart shapes and methodology preserved.</p>
+            </div>
+          </details>
+          </article>
+
+          <article class="x-casecard" id="case-03" aria-label="Case study 03">
+          <p class="x-casecard__tab" aria-hidden="true">Case <b>03</b></p>
+          <div class="x-case__top">
+            <p class="x-sub"><span class="x-nw">Case study 03 ·</span> <span class="x-nw">Sports analytics ·</span> <span class="x-nw">Interactive dashboard</span></p>
+            <h3><span class="x-nw">Cross Court Analytics:</span> Pro Squash Playstyle Dashboard</h3>
+            <p class="x-pq"><span>Primary question</span>How do the world’s top professional squash players actually play, shot by shot?</p>
+          </div>
+
+          <figure class="x-video">
+            <button type="button" class="x-video__poster" aria-label="Play the dashboard walkthrough video">
+              <img src="cca-poster.jpg" alt="Depth by Player view of the Cross Court Analytics dashboard" />
+              <span aria-hidden="true">▶</span>
+            </button>
+            <video controls playsinline preload="metadata" width="1280" height="720" aria-label="Walkthrough of the Cross Court Analytics squash playstyle dashboard, 2 minutes 34 seconds">
+              <source src="cross-court-analytics-dashboard.mp4" type="video/mp4" />
+              Your browser can’t play this video. <a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7131772596202692608/" target="_blank" rel="noopener">Watch it on LinkedIn</a>.
+            </video>
+          </figure>
+          <div class="x-case__ctas">
+            <a class="x-btn x-btn--solid x-btn--lg" href="https://www.linkedin.com/feed/update/urn:li:activity:7131772596202692608/" target="_blank" rel="noopener">Watch on LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <details class="x-det">
+            <summary><span class="x-det__lbl"><b>Details:</b> audience, approach, skills</span><span class="x-det__chev" aria-hidden="true"></span></summary>
+            <div class="x-det__body">
+          <div class="x-case">
+            <p class="x-case__summary">Built with Cross Court Analytics: an interactive Tableau dashboard that lets coaches and analysts dig into professional squash players’ playstyles and patterns. I wrangled dozens of heavily nested JSON match files in R into a clean model, then brought it to life in Tableau with real-time filters.</p>
+            <div class="x-case__aside">
+              <dl>
+                <dt>Partner</dt><dd>Cross Court Analytics</dd>
+                <dt>Year</dt><dd>2023</dd>
+                <dt>Data</dt><dd>100+ pro matches, 130,000+ shots</dd>
+                <dt>Tools</dt><dd>R, Tableau</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div>
+            <p class="x-sub">Methods &amp; data</p>
+            <div class="x-tags">
+              <span class="pill x-on">JSON parsing &amp; data wrangling in R</span>
+              <span class="pill">Data modeling</span>
+              <span class="pill">Tableau dashboard design</span>
+              <span class="pill">Interactive filters</span>
+              <span class="pill">Player benchmarking vs. averages</span>
+            </div>
+          </div>
+
+          <p class="fineprint">Real match data; player names replaced with aliases to keep the data confidential.</p>
+            </div>
+          </details>
+          </article>
+
+          <article class="x-casecard" id="case-04" aria-label="Case study 04">
+          <p class="x-casecard__tab" aria-hidden="true">Case <b>04</b></p>
+          <div class="x-case__top">
+            <p class="x-sub">Case study 04 · Coca-Cola marketing internship · 2019 · Where it started</p>
+            <h3>Case Analysis: QJ Storm — Coca-Cola</h3>
+            <p class="x-pq"><span>Primary question</span>Why is QJ Storm losing to Mountain Dew in Qatar, and how should Coca-Cola reposition it to win?</p>
+            <div class="x-case__ctas">
+              <a class="x-btn x-btn--solid x-btn--lg" href="QJ-Storm-Coca-Cola-Case-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View slides <span aria-hidden="true">↗</span></a>
+              <a class="x-btn x-btn--lg" href="QJ-Storm-Coca-Cola-Case-Samer-Al-Ani.pdf" download>Download PDF <span>· 30 slides</span></a>
+            </div>
+          </div>
+
+          <div class="x-gal" id="gallery-04">
+            <div class="x-gal__bar">
+              <p class="x-sub">Slide gallery · 10 of 30 · tap to enlarge</p>
+              <div class="x-gal__nav">
+                <p class="x-sub x-gal__pos" aria-live="polite" style="align-self: center; margin-right: 6px">01 / 10</p>
+                <button type="button" data-dir="-1" aria-label="Previous slides">←</button>
+                <button type="button" data-dir="1" aria-label="Next slides">→</button>
+              </div>
+            </div>
+            <div class="x-gal__track">
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Title"><img src="coke-slide-01.jpg" alt="Title slide of the QJ Storm Coca-Cola case analysis" /></button><figcaption><span>01</span>Title</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Market research plan"><img src="coke-slide-08.jpg" alt="Market research plan slide" loading="lazy" /></button><figcaption><span>08</span>Market research plan</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Blind taste test"><img src="coke-slide-10.jpg" alt="Blind taste test results, QJ Storm against Mountain Dew" loading="lazy" /></button><figcaption><span>10</span>Blind taste test</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Consumer reception"><img src="coke-slide-11.jpg" alt="Consumer reception survey results" loading="lazy" /></button><figcaption><span>11</span>Consumer reception</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Problems identified"><img src="coke-slide-12.jpg" alt="Problems identified slide" loading="lazy" /></button><figcaption><span>12</span>Problems identified</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Campaign theme: Taste the Power"><img src="coke-slide-13.jpg" alt="Campaign theme slide, Taste the Power" loading="lazy" /></button><figcaption><span>13</span>Campaign theme: Taste the Power</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Redesign concept"><img src="coke-slide-15.jpg" alt="QJ Storm redesign concept" loading="lazy" /></button><figcaption><span>15</span>Redesign concept</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Exposure &amp; availability"><img src="coke-slide-18.jpg" alt="Exposure and availability plan slide" loading="lazy" /></button><figcaption><span>18</span>Exposure &amp; availability</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Promotion mix"><img src="coke-slide-21.jpg" alt="Promotion mix slide" loading="lazy" /></button><figcaption><span>21</span>Promotion mix</figcaption></figure>
+              <figure class="x-gal__item"><button type="button" aria-label="Enlarge slide: Recommendation summary"><img src="coke-slide-29.jpg" alt="Recommendation summary slide" loading="lazy" /></button><figcaption><span>29</span>Recommendation summary</figcaption></figure>
+            </div>
+          </div>
+
+          <details class="x-det">
+            <summary><span class="x-det__lbl"><b>Details:</b> audience, approach, skills</span><span class="x-det__chev" aria-hidden="true"></span></summary>
+            <div class="x-det__body">
+          <p class="x-case__date">February 2019</p>
+          <div class="x-case">
+            <p class="x-case__summary">As a Coca-Cola marketing intern while at Carnegie Mellon University Qatar, I co-built and pitched an integrated marketing campaign to Coca-Cola region managers for QJ Storm, an under-performing citrus soft drink competing with Mountain Dew in Qatar.</p>
+            <div class="x-case__aside">
+              <dl>
+                <dt>Brand</dt><dd>Coca-Cola (Qatar)</dd>
+                <dt>Team</dt><dd>Carnegie Consulting, Carnegie Mellon University Qatar student consultancy</dd>
+                <dt>Audience</dt><dd>Coca-Cola region managers</dd>
+                <dt>Year</dt><dd>2019</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div>
+            <p class="x-sub">Methods &amp; data</p>
+            <div class="x-tags">
+              <span class="pill x-on">Consumer survey (taste &amp; design)</span>
+              <span class="pill x-on">Blind taste test vs. Mountain Dew</span>
+              <span class="pill x-on">Consumer interviews</span>
+              <span class="pill">Secondary research (Coca-Cola vs. Pepsi)</span>
+              <span class="pill">Shopper observations</span>
+              <span class="pill">4P / IMC campaign planning</span>
+              <span class="pill">Risk &amp; mitigation</span>
+            </div>
+          </div>
+
+          <p class="fineprint">Student consulting project; shown as originally presented.</p>
+            </div>
+          </details>
+          </article>
+        </section>
+
+        <section class="section" id="experience" aria-labelledby="exp-h">
+          <div class="head">
+            <p class="x-label">04 / Experience</p>
+            <h2 id="exp-h">Every role starts with the right question.</h2>
+            <p class="head__sub">From POS, panel and survey data to what’s happening, who’s buying and why, then a clear direction the team can act on.</p>
+          </div>
+          <ol class="timeline">
+            <li class="is-current">
+              <p class="timeline__when x-mono">Aug 2025 – Present</p>
+              <div class="timeline__what">
+                <p class="x-co">Nordic Naturals</p>
+                <p class="x-role">Senior Marketing Analyst</p>
+                <p class="x-desc">Blends POS, panel, and survey data to guide executives on pricing, portfolio, and growth decisions in VMS.</p>
+                <ul>
+                  <li>Informed a 7% price increase through elasticity analysis, competitive benchmarking, and pricing-structure work.</li>
+                  <li>Sized the Amazon growth opportunity and led an Omega-3 innovation assessment and SKU rationalization.</li>
+                  <li>Ran a new, lapsed, and retained customer survey and an AI brand-tracking funnel analysis.</li>
+                  <li>Brought in Numerator and leads Numerator, SPINS, and Nielsen vendor partnerships; built Costco sell-in stories and trains teams on POS and panel data.</li>
+                  <li>Designed and owns monthly KPI reporting for the executive leadership team (see <a class="link" href="#work">Case study 01</a>).</li>
+                </ul>
+              </div>
+              <p><span class="chip chip--solid">Current</span></p>
+            </li>
+            <li>
+              <p class="timeline__when x-mono">Apr 2024 – Aug 2025</p>
+              <div class="timeline__what">
+                <p class="x-co">SPINS</p>
+                <p class="x-role">Client Insights Senior Analyst</p>
+                <p class="x-desc">Turned SPINS POS and panel data into category reviews and sell stories for better-for-you CPG brands.</p>
+                <ul>
+                  <li>Delivered 120+ fast-turn projects for 50+ brands.</li>
+                  <li>Led 80+ scoping calls with brand teams to frame business questions and learning plans.</li>
+                  <li>Built the data story that won one brand placement in 5+ new retailers.</li>
+                  <li>Trained new hires, contractors, and brand partners on SPINS data.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when x-mono">Oct 2023 – Apr 2024</p>
+              <div class="timeline__what">
+                <p class="x-co">Cross Court Analytics</p>
+                <p class="x-role">Analyst</p>
+                <p class="x-desc">Transformed raw squash match data into presentation decks and interactive dashboards.</p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when x-mono">Jun 2020 – Jun 2022</p>
+              <div class="timeline__what">
+                <p class="x-co">Circana</p>
+                <p class="x-role">Account Associate <span class="pill x-mono">Jun 2020 – Jun 2022</span></p>
+                <p class="x-role">Summer Associate <span class="pill x-mono">Jun – Sep 2019</span></p>
+                <p class="x-desc">Answered food and beverage brand teams’ most pressing questions with consumer panel analyses.</p>
+                <ul>
+                  <li>Co-created a $50,000 consumer cohort analysis and presented 30+ decks to brand stakeholders and decision-makers.</li>
+                  <li>Managed 5+ accounts worth $375,000+ a year.</li>
+                  <li>Wrote 20+ project scopes and ran data extraction for 50+ projects.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when x-mono">Nov 2018 – Feb 2019</p>
+              <div class="timeline__what">
+                <p class="x-co">Coca-Cola</p>
+                <p class="x-role">Marketing Intern</p>
+                <p class="x-desc">Co-built and pitched an integrated marketing campaign to region managers for an under-performing brand.</p>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when x-mono">Jun – Aug 2018</p>
+              <div class="timeline__what">
+                <p class="x-co">Zomato</p>
+                <p class="x-role">Content and Sales Intern</p>
+                <p class="x-desc">Onboarded 20+ restaurants onto the delivery app and gathered consumer insights through customer calls.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="toolkit" aria-labelledby="kit-h">
+          <div class="head">
+            <p class="x-label">05 / Toolkit</p>
+            <h2 id="kit-h">The data, methods and tools behind the work.</h2>
+          </div>
+          <dl class="x-kit">
+            <dt>Data sources</dt>
+            <dd><div class="x-tags"><span class="pill">Circana, NielsenIQ, SPINS (POS)</span><span class="pill">Numerator &amp; Circana panel</span><span class="pill">Stackline (Amazon)</span></div></dd>
+            <dt>Analysis</dt>
+            <dd><div class="x-tags"><span class="pill">Category &amp; shopper insights</span><span class="pill">Pricing &amp; elasticity</span><span class="pill">Growth sizing</span><span class="pill">Source of volume</span><span class="pill">Household penetration</span><span class="pill">Survey design &amp; fielding (Numerator)</span></div></dd>
+            <dt>Tools</dt>
+            <dd><div class="x-tags"><span class="pill">Excel</span><span class="pill">PowerPoint</span><span class="pill">think-cell</span><span class="pill">Tableau</span><span class="pill">Power BI</span><span class="pill">SQL</span></div></dd>
+            <dt>GenAI</dt>
+            <dd><div class="x-tags"><span class="pill">Copilot</span><span class="pill">Gemini</span></div></dd>
+            <dt>Leadership</dt>
+            <dd><div class="x-tags"><span class="pill">Training &amp; coaching</span><span class="pill">Vendor management</span><span class="pill">Executive reporting</span></div></dd>
+          </dl>
+        </section>
+
+        <section class="section" id="education" aria-labelledby="edu-h">
+          <div class="head">
+            <p class="x-label">06 / Education</p>
+            <h2 id="edu-h">Carnegie Mellon University</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>BSc in Business Administration</h3>
+              <p>Minor in English Studies</p>
+              <p class="x-mono" style="margin-top: 10px; color: var(--text-secondary)">May 2020</p>
+            </div>
+            <div>
+              <h3>Key courses</h3>
+              <div class="x-tags"><span class="pill">Marketing Research</span><span class="pill">Pricing Strategy</span><span class="pill">Statistics</span><span class="pill">Regression &amp; Multivariate Analysis</span><span class="pill">Business Presentations</span></div>
+            </div>
+          </div>
+        </section>
+        </div>
+
+        <div class="x-shadow--lt">
+        <section class="x-contact" id="contact" aria-labelledby="contact-h">
+          <img src="logo-light.svg" alt="Samer Al-Ani" />
+          <p class="x-label">07 / Contact</p>
+          <h2 id="contact-h">What are you solving for<b>?</b></h2>
+          <div class="x-contact__links">
+            <a href="mailto:sameralani@gmail.com"><small>Email</small><strong>sameralani@gmail.com</strong></a>
+            <a href="https://www.linkedin.com/in/sameralani" target="_blank" rel="noopener"><small>LinkedIn ↗</small><strong>linkedin.com/in/sameralani</strong></a>
+          </div>
+          <footer class="x-contact__foot">
+            <p>© 2026 Samer Al-Ani</p>
+            <a href="#top">Back to top ↑</a>
+          </footer>
+        </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="x-lb" id="lightbox" aria-label="Slide viewer">
+      <div class="x-lb__top">
+        <p><span id="lb-num">01</span> / <span id="lb-cap"></span></p>
+        <button class="x-lb__btn" type="button" id="lb-close" aria-label="Close">✕</button>
+      </div>
+      <div class="x-lb__stage"><img id="lb-img" alt="" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%229%22/%3E" /></div>
+      <div class="x-lb__foot">
+        <button class="x-lb__btn" type="button" id="lb-prev" aria-label="Previous slide">←</button>
+        <p id="lb-count">1 / 10</p>
+        <button class="x-lb__btn" type="button" id="lb-next" aria-label="Next slide">→</button>
+      </div>
+    </dialog>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var lb = document.getElementById("lightbox"), img = document.getElementById("lb-img"), at = 0, items = [];
+        document.querySelectorAll(".x-gal").forEach(function (gal) {
+          var track = gal.querySelector(".x-gal__track");
+          var own = [].slice.call(track.querySelectorAll(".x-gal__item"));
+          var posEl = gal.querySelector(".x-gal__pos");
+          gal.querySelectorAll(".x-gal__nav button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var step = own[0].getBoundingClientRect().width + 14;
+              var max = track.scrollWidth - track.clientWidth;
+              var cur = Math.round(track.scrollLeft / step);
+              var next = cur + Number(b.getAttribute("data-dir"));
+              var left = next * step;
+              if (left < -1) left = max; else if (track.scrollLeft >= max - 2 && next > cur) left = 0;
+              left = Math.min(Math.max(left, 0), max);
+              pos(left);
+              track.scrollTo({ left: left, behavior: reduce ? "auto" : "smooth" });
+            });
+          });
+          function pos(left) {
+            var step = own[0].getBoundingClientRect().width + 14;
+            var max = track.scrollWidth - track.clientWidth;
+            var i = left >= max - 2 ? own.length - Math.max(1, Math.round(track.clientWidth / step)) : Math.round(left / step);
+            posEl.textContent = String(i + 1).padStart(2, "0") + " / " + own.length;
+          }
+          var t;
+          track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { pos(track.scrollLeft); }, 120); }, { passive: true });
+          own.forEach(function (it, i) {
+            it.querySelector("button").addEventListener("click", function () {
+              items = own;
+              show(i);
+              if (lb.showModal) lb.showModal(); else lb.setAttribute("open", "");
+            });
+          });
+        });
+        function show(i) {
+          at = (i + items.length) % items.length;
+          var src = items[at].querySelector("img");
+          img.src = src.currentSrc || src.src;
+          img.alt = src.alt;
+          document.getElementById("lb-num").textContent = items[at].querySelector("figcaption span").textContent;
+          document.getElementById("lb-cap").textContent = items[at].querySelector("figcaption").lastChild.textContent;
+          document.getElementById("lb-count").textContent = at + 1 + " / " + items.length;
+        }
+        function close() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
+        document.getElementById("lb-close").addEventListener("click", close);
+        document.getElementById("lb-prev").addEventListener("click", function () { show(at - 1); });
+        document.getElementById("lb-next").addEventListener("click", function () { show(at + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("x-lb__stage")) close(); });
+        lb.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") show(at - 1);
+          if (e.key === "ArrowRight") show(at + 1);
+        });
+        lb.addEventListener("close", function () { if (items[at]) items[at].querySelector("button").focus(); });
+      })();
+    </script>
+    <script>
+      (function () {
+        var tabs = [].slice.call(document.querySelectorAll(".x-tl__tab"));
+        if (!tabs.length) return;
+        function select(t, focus) {
+          tabs.forEach(function (b) {
+            var on = b === t;
+            b.setAttribute("aria-selected", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+            document.getElementById(b.getAttribute("aria-controls")).classList.toggle("is-on", on);
+          });
+          if (focus) t.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { select(t); });
+          t.addEventListener("focus", function () { select(t); });
+          t.addEventListener("mouseenter", function () { select(t); });
+          t.addEventListener("keydown", function (e) {
+            var n = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabs.length;
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+            else if (e.key === "Home") n = 0;
+            else if (e.key === "End") n = tabs.length - 1;
+            if (n === null) return;
+            e.preventDefault();
+            select(tabs[n], true);
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var fig = document.querySelector(".x-video");
+        if (!fig) return;
+        var btn = fig.querySelector(".x-video__poster");
+        var vid = fig.querySelector("video");
+        btn.addEventListener("click", function () {
+          btn.hidden = true;
+          vid.focus();
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () {});
+        });
+        vid.addEventListener("play", function () { btn.hidden = true; });
+      })();
+    </script>
+  </body>
+</html>
