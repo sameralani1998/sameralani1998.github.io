@@ -1357,6 +1357,11 @@
         });
         var contact = document.getElementById("contact");
         if (contact) setup(contact, contact.querySelector(":scope > .x-label"));
+        /* Samer, Dec 3: sections 01-07 start collapsed on page load (Contact and About stay open) */
+        groups.forEach(function (g) {
+          var lab = g.section.querySelector(".x-label");
+          if (lab && /^0[1-7]\s*\//.test(lab.textContent.trim())) set(g, false, false);
+        });
 
         function reveal(hash) {
           if (!hash || hash.length < 2) return;
