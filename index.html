@@ -582,7 +582,10 @@
       .x-cert .x-case__ctas { margin-top: auto; padding-top: 18px; gap: 10px; }
       #certificates .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
       @media (max-width: 760px) {
-        #certificates .cards { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+        #certificates .cards, #certificates .cards:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
+        #certificates .x-cert__meta { grid-template-columns: max-content minmax(0, 1fr) !important; column-gap: 16px; }
+        #certificates .x-cert__meta dt { padding-right: 0; white-space: nowrap; }
+        #certificates .x-cert__meta dd { min-width: 0; overflow-wrap: break-word !important; word-break: normal !important; }
         .x-cert__thumb { width: min(100%, 260px); }
       }
       .x-cert__meta { grid-template-columns: minmax(8.5em, max-content) minmax(0, 1fr); }
