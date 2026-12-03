@@ -57,6 +57,17 @@
       .x-nav__links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
       .x-nav__links a { display: flex; align-items: center; min-height: var(--tap); padding: 0 12px; font: var(--weight-regular) var(--size-caption)/1 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
       .x-nav__links a:hover { color: var(--text-primary); border-bottom-color: var(--x-amber); }
+      /* Scroll-spy: the link for the section in view */
+      .x-nav__links a.is-active { color: var(--text-primary); border-bottom-color: rgb(224 160 64 / 0.6); background: rgb(224 160 64 / 0.08); }
+      /* Phones and tablets: one row of links that scrolls sideways, with a fade at the right edge */
+      @media (max-width: 899px) {
+        .x-nav__in { flex-wrap: nowrap; gap: 8px; }
+        .x-nav__logo { flex: none; }
+        .x-nav__links { flex: 1 1 auto; min-width: 0; max-width: 100%; flex-wrap: nowrap; white-space: nowrap; justify-content: flex-start; gap: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+        .x-nav__links::-webkit-scrollbar { display: none; }
+        .x-nav__links.is-end { -webkit-mask-image: none; mask-image: none; }
+        .x-nav__links a { flex: none; scroll-snap-align: start; }
+      }
       @media (max-width: 599px) {
         .x-nav__logo .x-nav__full { display: none; }
         .x-nav__logo .x-nav__mark { display: block; }
@@ -365,6 +376,12 @@
         background-size: 100% 900px;
         background-repeat: no-repeat;
       }
+      /* Synapse background: desktop with motion only; everyone else keeps the static navy */
+      .x-synapse { display: none; }
+      @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+        .x-synapse { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.45; }
+        .page { position: relative; z-index: 1; }
+      }
       .x-frame::before { border-color: rgb(224 160 64 / 0.35); }
       .x-frame::after { opacity: 0.55; }
       .x-frame::after {
@@ -501,9 +518,8 @@
         .x-head__shadow { filter: drop-shadow(3px 3px 0 #000000); }
         .x-frame { padding: 6px; }
 
-        /* Nav: logo, then the links wrap under it */
-        .x-nav__in { flex-wrap: wrap; row-gap: 0; min-height: 56px; }
-        .x-nav__links { flex-wrap: wrap; justify-content: flex-start; min-width: 0; max-width: 100%; overflow: visible; gap: 0; }
+        /* Nav: logo, then one scrolling row of links (see the 899px block) */
+        .x-nav__in { min-height: 56px; }
         .x-nav__links a { padding: 0 7px; }
 
         /* Labels with a toggle may wrap */
@@ -626,6 +642,7 @@
     </style>
   </head>
   <body>
+    <canvas class="x-synapse" id="x-synapse" aria-hidden="true"></canvas>
     <div class="page" id="top">
       <header class="x-nav">
         <div class="x-nav__in">
@@ -1100,6 +1117,18 @@
                 <a class="x-btn" href="https://www.credly.com/go/eOKkxEY0" target="_blank" rel="noopener">Verify credential <span aria-hidden="true">↗</span></a>
               </div>
             </div>
+            <div class="x-cert">
+              <a class="x-cert__thumb" href="Apple-Search-Ads-Certification-Samer-Al-Ani.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cert-asa-thumb.jpg" alt="" width="640" height="494" loading="lazy" /></a>
+              <h3>Apple Search Ads Certification</h3>
+              <p class="x-cert__org">Apple</p>
+              <dl class="x-cert__meta">
+                <dt>Class of</dt><dd class="x-mono">2024</dd>
+                <dt>Proficiency</dt><dd>App marketing with Apple Search Ads</dd>
+              </dl>
+              <div class="x-case__ctas">
+                <a class="x-btn x-btn--solid" href="Apple-Search-Ads-Certification-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View certificate (PDF) <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </div>
         </section>
         </div>
@@ -1430,6 +1459,231 @@
             f[(idx + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
           }
         });
+      })();
+    </script>
+    <script>
+      /* Nav: drop the right-edge fade at the end of the row, and scroll-spy the section in view. */
+      (function () {
+        var row = document.querySelector(".x-nav__links");
+        if (!row) return;
+        function edge() { row.classList.toggle("is-end", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2); }
+        row.addEventListener("scroll", edge, { passive: true });
+        window.addEventListener("resize", edge);
+        edge();
+
+        var links = [].slice.call(row.querySelectorAll('a[href^="#"]'));
+        var map = {};
+        var secs = links.map(function (a) {
+          var s = document.getElementById(a.getAttribute("href").slice(1));
+          if (s) map[s.id] = a;
+          return s;
+        }).filter(Boolean);
+        if (!secs.length || !("IntersectionObserver" in window)) return;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var visible = {};
+        var current = null;
+        function setActive(id) {
+          if (id === current) return;
+          current = id;
+          links.forEach(function (a) {
+            var on = id && map[id] === a;
+            a.classList.toggle("is-active", !!on);
+            if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+          });
+          var a = id && map[id];
+          if (a && row.scrollWidth > row.clientWidth) {
+            var l = a.offsetLeft - row.offsetLeft, r = l + a.offsetWidth, pad = 32;
+            var target = row.scrollLeft;
+            if (l < row.scrollLeft + pad) target = l - pad;
+            else if (r > row.scrollLeft + row.clientWidth - pad) target = r - row.clientWidth + pad;
+            target = Math.max(0, Math.min(target, row.scrollWidth - row.clientWidth));
+            if (target !== row.scrollLeft) row.scrollTo({ left: target, behavior: reduce ? "auto" : "smooth" });
+          }
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+          var id = null;
+          for (var i = 0; i < secs.length; i++) if (visible[secs[i].id]) id = secs[i].id;
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
+          if (!id && secs[0].getBoundingClientRect().top > window.innerHeight * 0.4) { setActive(null); return; }
+          if (id) setActive(id);
+        }, { rootMargin: "-35% 0px -60% 0px" });
+        secs.forEach(function (s) { io.observe(s); });
+      })();
+    </script>
+    <script>
+      /* Synapse background: amber nodes that come into focus as the page scrolls (desktop, motion allowed). */
+      (function () {
+        var cv = document.getElementById("x-synapse");
+        if (!cv || !cv.getContext) return;
+        var mqWide = window.matchMedia("(min-width: 900px)");
+        var mqMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+        var ctx = cv.getContext("2d");
+        var W = 0, H = 0, dpr = 1, scale = 1;
+        var nodes = [], pulses = [];
+        var raf = 0, last = 0, running = false, pSm = 0, spawnAcc = 0;
+        var A = "224,160,64", S = "255,226,160";
+
+        function sprite(rgb, size) {
+          var c = document.createElement("canvas");
+          c.width = c.height = size;
+          var g = c.getContext("2d"), r = size / 2;
+          var grad = g.createRadialGradient(r, r, 0, r, r, r);
+          grad.addColorStop(0, "rgba(" + rgb + ",0.9)");
+          grad.addColorStop(0.25, "rgba(" + rgb + ",0.35)");
+          grad.addColorStop(1, "rgba(" + rgb + ",0)");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, size, size);
+          return c;
+        }
+        var halo = sprite(A, 64), spark = sprite(S, 32);
+
+        function resize() {
+          var oldW = W || window.innerWidth, oldH = H || window.innerHeight;
+          W = window.innerWidth; H = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          scale = Math.sqrt((W * H) / (1440 * 900));
+          var n = Math.max(70, Math.min(110, Math.round((W * H) / 14000)));
+          nodes.forEach(function (d) { d.x *= W / oldW; d.y *= H / oldH; });
+          while (nodes.length < n) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28 });
+          if (nodes.length > n) { nodes.length = n; pulses = []; }
+        }
+
+        function progress() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        }
+
+        function neighbours(i, dist, not) {
+          var a = nodes[i], out = [];
+          for (var j = 0; j < nodes.length; j++) {
+            if (j === i || j === not) continue;
+            var dx = nodes[j].x - a.x, dy = nodes[j].y - a.y;
+            if (dx * dx + dy * dy < dist * dist) out.push(j);
+          }
+          return out;
+        }
+
+        function launch(from, prev, hops, dist) {
+          var nb = neighbours(from, dist, prev);
+          if (!nb.length) return;
+          var to = nb[(Math.random() * nb.length) | 0];
+          var dx = nodes[to].x - nodes[from].x, dy = nodes[to].y - nodes[from].y;
+          pulses.push({ a: from, b: to, t: 0, dur: Math.max(0.35, Math.sqrt(dx * dx + dy * dy) / 170), hops: hops });
+        }
+
+        function frame(now) {
+          raf = requestAnimationFrame(frame);
+          var dt = Math.min(0.05, (now - (last || now)) / 1000);
+          last = now;
+          pSm += (progress() - pSm) * Math.min(1, dt * 4);
+          var p = pSm;
+          var dist = (55 + 125 * p) * scale;
+          var linkA = 0.12 + 0.6 * p;
+          var nodeA = 0.3 + 0.7 * p;
+          var haloR = (14 - 10 * p) * Math.max(0.8, scale);
+          var core = 1.1 + 0.7 * p;
+
+          ctx.clearRect(0, 0, W, H);
+
+          for (var i = 0; i < nodes.length; i++) {
+            var d = nodes[i];
+            d.x += d.vx * dt; d.y += d.vy * dt;
+            if (d.x < -20) d.x = W + 20; else if (d.x > W + 20) d.x = -20;
+            if (d.y < -20) d.y = H + 20; else if (d.y > H + 20) d.y = -20;
+          }
+
+          ctx.lineWidth = 0.6 + 0.5 * p;
+          var d2 = dist * dist;
+          for (i = 0; i < nodes.length; i++) {
+            var a = nodes[i];
+            for (var j = i + 1; j < nodes.length; j++) {
+              var b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, q = dx * dx + dy * dy;
+              if (q > d2) continue;
+              var k = 1 - Math.sqrt(q) / dist;
+              ctx.strokeStyle = "rgba(" + A + "," + (linkA * k * k).toFixed(3) + ")";
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+
+          var t = now / 1000;
+          ctx.globalAlpha = nodeA * (0.55 - 0.3 * p);
+          for (i = 0; i < nodes.length; i++) {
+            var hr = haloR * (0.85 + 0.15 * Math.sin(t * 0.8 + nodes[i].ph));
+            ctx.drawImage(halo, nodes[i].x - hr, nodes[i].y - hr, hr * 2, hr * 2);
+          }
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = "rgba(" + A + "," + nodeA.toFixed(3) + ")";
+          ctx.beginPath();
+          for (i = 0; i < nodes.length; i++) { ctx.moveTo(nodes[i].x + core, nodes[i].y); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); }
+          ctx.fill();
+
+          spawnAcc += dt * (0.35 + 3.2 * p);
+          while (spawnAcc >= 1) {
+            spawnAcc -= 1;
+            if (pulses.length < 24) launch((Math.random() * nodes.length) | 0, -1, Math.random() < 0.55 ? 1 + ((Math.random() * 2) | 0) : 0, dist);
+          }
+
+          for (i = pulses.length - 1; i >= 0; i--) {
+            var s = pulses[i];
+            s.t += dt / s.dur;
+            var na = nodes[s.a], nb = nodes[s.b];
+            if (!na || !nb) { pulses.splice(i, 1); continue; }
+            if (s.t >= 1) {
+              pulses.splice(i, 1);
+              if (s.hops > 0) launch(s.b, s.a, s.hops - 1, dist);
+              continue;
+            }
+            var e = s.t * s.t * (3 - 2 * s.t);
+            var x = na.x + (nb.x - na.x) * e, y = na.y + (nb.y - na.y) * e;
+            var e0 = Math.max(0, e - 0.18);
+            var tx = na.x + (nb.x - na.x) * e0, ty = na.y + (nb.y - na.y) * e0;
+            var fade = Math.sin(Math.PI * Math.min(1, s.t * 1.2 + 0.1));
+            ctx.strokeStyle = "rgba(" + S + "," + (0.5 * fade).toFixed(3) + ")";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+            ctx.globalAlpha = 0.6 + 0.4 * fade;
+            ctx.drawImage(spark, x - 7, y - 7, 14, 14);
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = "rgba(" + S + ",0.95)";
+            ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 6.2832); ctx.fill();
+          }
+        }
+
+        function start() {
+          if (running || document.hidden) return;
+          running = true; last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+        function stop() {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+        function sync() {
+          if (mqWide.matches && mqMotion.matches) {
+            resize();
+            pSm = progress();
+            start();
+          } else {
+            stop();
+            nodes = []; pulses = []; W = H = 0;
+            cv.width = cv.height = 0;
+          }
+        }
+        function onMq(m, fn) { if (m.addEventListener) m.addEventListener("change", fn); else if (m.addListener) m.addListener(fn); }
+        onMq(mqWide, sync);
+        onMq(mqMotion, sync);
+        var rt = 0;
+        window.addEventListener("resize", function () {
+          clearTimeout(rt);
+          rt = setTimeout(function () { if (mqWide.matches && mqMotion.matches) resize(); }, 120);
+        });
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) stop(); else if (mqWide.matches && mqMotion.matches) start();
+        });
+        sync();
       })();
     </script>
   </body>
