@@ -1502,20 +1502,15 @@
           var m = document.getElementById("x-secret-mark");
           wrap.classList.remove("is-reward"); void wrap.offsetWidth; wrap.classList.add("is-reward");
           m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
-          [0, 0.9, 1.8].forEach(function (d) {
-            NOTES.forEach(function (f, k) { mallet(f * 2, d ? 0.06 : 0.09, d + k * 0.07); });
-          });
           setTimeout(function () { wrap.classList.remove("is-reward"); }, 3000);
         }
         function win() {
           lock(true);
           say("In focus.");
-          NOTES.forEach(function (f, k) { mallet(f, 0.12, 0.3 + k * 0.09); });
-          mallet(NOTES[0] * 2, 0.1, 0.3 + 4 * 0.09);
           board.classList.add("is-focus");
           later(function () { q.textContent = "="; }, 380);
           /* ? -> = -> the SA logo forms inside the converged brackets */
-          later(function () { board.classList.add("is-sa"); mallet(NOTES[2] * 2, 0.08); }, 1150);
+          later(function () { board.classList.add("is-sa"); }, 1150);
           later(function () {
             var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
             var sa = document.getElementById("x-egg-sa");
