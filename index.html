@@ -443,7 +443,7 @@
       .x-quote blockquote { margin: 0; font: var(--weight-medium) var(--size-heading)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--text-primary); }
       /* Section toggle: the logo's viewfinder brackets, showing the action a press will do.
          Collapsed (press to expand): four L brackets at the corners, vertices out, like the logo frame.
-         Expanded (press to collapse): the same Ls turned 180° and drawn in, vertices meeting at the centre. */
+         Expanded (press to collapse): the same Ls squeezed vertically into a thin letterbox. */
       .x-label--tog { cursor: pointer; }
       .x-tog { flex: none; display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; margin: -10px -7px -10px 0; padding: 7px; border: 0; background: none; color: #5fae2a; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       .x-contact .x-tog { color: #7fbf4a; }
@@ -452,10 +452,16 @@
         .x-tog { width: var(--tap); height: var(--tap); padding: 13px; margin: -14px -13px -14px 0; }
         .x-tog__icon { width: 18px; height: 18px; }
       }
-      /* Each bracket's vertex sits at its group's origin; the move runs along the corner's diagonal while it turns 180° */
-      .x-tog__p { transform-box: view-box; transform-origin: 0 0; transition: transform 300ms ease-in-out; }
-      .x-tog[aria-expanded="false"] .x-tog__p { transform: translate(0.3px, 0.3px) rotate(0deg); }
-      .x-tog[aria-expanded="true"] .x-tog__p { transform: translate(6px, 6px) rotate(180deg); }
+      /* Squeeze: the brackets never turn. Top pair slides down, bottom pair slides up, to a thin letterbox
+         with ~2px between the bars; the vertical arms shorten towards their vertex so they never meet. */
+      .x-tog__p, .x-tog__v { transition: transform 300ms ease-in-out; }
+      .x-tog__v { transform-box: fill-box; }
+      .x-tog__p--t .x-tog__v { transform-origin: 50% 0; }
+      .x-tog__p--b .x-tog__v { transform-origin: 50% 100%; }
+      .x-tog[aria-expanded="false"] .x-tog__p, .x-tog[aria-expanded="false"] .x-tog__v { transform: none; }
+      .x-tog[aria-expanded="true"] .x-tog__p--t { transform: translateY(4.8px); }
+      .x-tog[aria-expanded="true"] .x-tog__p--b { transform: translateY(-4.8px); }
+      .x-tog[aria-expanded="true"] .x-tog__v { transform: scaleY(0.25); }
       .x-tog:hover .x-tog__icon { transform: scale(1.08); }
       .x-tog.is-anim[aria-expanded="true"] .x-tog__icon { animation: x-lock 360ms ease-in-out; }
       .x-tog.is-anim[aria-expanded="false"] .x-tog__icon { animation: x-unlock 360ms ease-in-out; }
@@ -472,7 +478,7 @@
       .x-closed > .head { margin-bottom: 0; }
       .x-contact.x-closed .x-label { margin-top: 0; }
       @media (prefers-reduced-motion: reduce) {
-        .x-tog__icon, .x-tog__p, .x-hero, .x-cards > .section, .x-contact, .head, .x-contact .x-label { transition: none; }
+        .x-tog__icon, .x-tog__p, .x-tog__v, .x-hero, .x-cards > .section, .x-contact, .head, .x-contact .x-label { transition: none; }
         .x-tog.is-anim .x-tog__icon { animation: none !important; }
       }
       /* Hero label spans the card so its toggle sits top right */
@@ -1192,9 +1198,9 @@
         var ZERO = { height: "0px", marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 };
         /* The logo's frame: 12-unit square, 0.6 stroke, 2.7-unit arms, vertex 0.3 in from each corner */
         var ICON = '<svg class="x-tog__icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false">' +
-          [0, 90, 180, 270].map(function (r) {
-            return '<g transform="rotate(' + r + ' 6 6)"><g class="x-tog__p"><path d="M0 2.7V0H2.7"/></g></g>';
-          }).join("") + "</svg>";
+          '<g class="x-tog__p x-tog__p--t"><path d="M0.3 0.3H3"/><path class="x-tog__v" d="M0.3 0.3V3"/><path d="M9 0.3H11.7"/><path class="x-tog__v" d="M11.7 0.3V3"/></g>' +
+          '<g class="x-tog__p x-tog__p--b"><path d="M0.3 11.7H3"/><path class="x-tog__v" d="M0.3 9V11.7"/><path d="M9 11.7H11.7"/><path class="x-tog__v" d="M11.7 9V11.7"/></g>' +
+          "</svg>";
 
         /* Everything in the section except the label and the boxes that hold it */
         function hideList(section, label) {
