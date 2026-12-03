@@ -479,6 +479,86 @@
         .x-tile__label { font-size: var(--size-caption); }
       }
       .x-quote figcaption { margin-top: 8px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-grey); }
+
+      /* Timeline, vertical (phones and tablets): newest first, Nordic Naturals at the top */
+      @media (max-width: 899px) {
+        #tl-t6 { order: 1; } #tl-p6 { order: 2; padding-bottom: 24px; }
+        #tl-t4 { order: 3; } #tl-p4 { order: 4; }
+        #tl-t3 { order: 5; } #tl-p3 { order: 6; }
+        #tl-t2 { order: 7; } #tl-p2 { order: 8; }
+        #tl-t1 { order: 9; } #tl-p1 { order: 10; padding-bottom: 0; }
+      }
+
+      /* Phones: nothing wider than the viewport */
+      @media (max-width: 599px) {
+        /* Every grid and flex child may shrink below its content */
+        .x-frame, .x-shadow, .x-shadow--lt, .x-cards, .x-cards > *, .x-hero, .x-hero__copy > *, .x-casecard, .x-casecard > *, .x-case, .x-case > *, .x-case__top > *, .x-det__body > *, .x-tl > *, .x-flow, .x-flow__body > *, .x-flow__inputs > *, .x-tiles, .x-tile, .x-tile > *, .x-kit > *, .x-contact, .x-contact > *, .x-contact__links > * { min-width: 0; max-width: 100%; }
+        p, h1, h2, h3, dd, li, blockquote, figcaption, .x-sub, .x-pq { overflow-wrap: anywhere; }
+
+        /* Hard offset shadows: smaller on phones */
+        .x-shadow { filter: drop-shadow(3px 3px 0 #14213D); }
+        .x-shadow--lt { filter: drop-shadow(3px 3px 0 var(--x-amber)); }
+        .x-head__shadow { filter: drop-shadow(3px 3px 0 #000000); }
+        .x-frame { padding: 6px; }
+
+        /* Nav: logo, then the links wrap under it */
+        .x-nav__in { flex-wrap: wrap; row-gap: 0; min-height: 56px; }
+        .x-nav__links { flex-wrap: wrap; justify-content: flex-start; min-width: 0; max-width: 100%; overflow: visible; gap: 0; }
+        .x-nav__links a { padding: 0 7px; }
+
+        /* Labels with a toggle may wrap */
+        .x-label { white-space: normal; min-width: 0; }
+
+        /* Buttons wrap their text; large ones stack full width */
+        .x-btn, #case-02 .x-btn { white-space: normal; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; column-gap: 6px; row-gap: 2px; padding-top: 10px; padding-bottom: 10px; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
+        .x-hero__ctas .x-btn { flex: 1 1 auto; justify-content: center; }
+        .x-case__ctas .x-btn--lg, #case-02 .x-case__ctas .x-btn--lg { flex: 1 1 100%; width: 100%; justify-content: center; padding-left: 16px; padding-right: 16px; }
+
+        /* Phrases kept whole on desktop may break on phones */
+        .x-nw, #case-02 .x-btn .x-nw { white-space: normal; }
+
+        /* Tag chips wrap inside themselves */
+        .x-tags .pill, .x-role .pill { white-space: normal; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+
+        /* Case cards, tabs and previews */
+        .x-casecard { --pad: 14px; }
+        .x-casecard__tab { max-width: calc(100% + var(--pad)); box-sizing: border-box; flex-wrap: wrap; }
+        .x-teaser, .x-teaser img, .x-teaser video { max-width: 100%; }
+        video { max-width: 100%; }
+        .x-case__aside dl { grid-template-columns: auto minmax(0, 1fr); }
+        .x-case__aside dt, .x-cs02 dt { white-space: normal; padding-right: 12px; }
+        .x-case__aside dd { overflow-wrap: anywhere; }
+
+        /* Framework diagram */
+        .x-flow__head { flex-wrap: wrap; }
+        .x-flow__head span, .x-node__tag { white-space: normal; }
+        .x-node { min-width: 0; }
+
+        /* Stat tiles: micro-visuals shrink to fit */
+        .x-tile { justify-items: stretch; }
+        .x-tile__fig { overflow-wrap: anywhere; }
+        .x-mv__fig { max-width: 100%; overflow: hidden; }
+        .x-mv--years i, .x-mv--accts i { flex: 0 1 16px; min-width: 6px; }
+        .x-mv__key { flex-wrap: wrap; overflow-wrap: anywhere; }
+
+        /* Timeline text */
+        .x-tl__year, .x-tl__org, .x-tl__go { white-space: normal; }
+
+        /* Toolkit and contact */
+        .x-kit dt { white-space: normal; }
+        .x-contact__links small { white-space: normal; }
+        .x-contact__links strong { overflow-wrap: anywhere; }
+        .x-contact > img { max-width: 100%; }
+
+        /* Safety net, after the fixes above; clip keeps the sticky nav working */
+        html, body { overflow-x: hidden; }
+        @supports (overflow: clip) { html, body { overflow-x: clip; } }
+      }
+      @media (max-width: 374px) {
+        .x-tiles { grid-template-columns: minmax(0, 1fr); }
+        .x-hero { padding-left: 16px; padding-right: 16px; }
+        .x-head { width: 84px; }
+      }
     </style>
   </head>
   <body>
