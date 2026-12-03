@@ -662,7 +662,16 @@
       .x-egg__board.is-sa .x-egg__sa { opacity: 1; transform: scale(1); }
       .x-secret__mark { display: block; width: 56px; height: 56px; margin: 0 0 14px; opacity: 0; }
       .x-secret__mark.is-landed { opacity: 1; transition: opacity 220ms ease; }
-      .x-egg-fly { position: fixed; z-index: 10000; margin: 0; pointer-events: none; transform-origin: 0 0; filter: drop-shadow(0 0 14px rgb(224 160 64 / 0.55)); }
+      #x-secret-wrap { position: relative; }
+      .x-secret::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 30%, rgb(255 236 190 / 0) 38%, rgb(255 236 190 / 0.85) 50%, rgb(224 160 64 / 0.35) 56%, transparent 66%) no-repeat; background-size: 250% 100%; background-position: 120% 0; mix-blend-mode: soft-light; }
+      #x-secret-wrap.is-reward .x-secret::after { animation: x-shimmer 0.9s ease-in-out 3; }
+      #x-secret-wrap.is-reward { animation: x-glow 0.9s ease-in-out 3; }
+      @keyframes x-shimmer { 0% { opacity: 1; background-position: 120% 0; } 100% { opacity: 1; background-position: -120% 0; } }
+      @keyframes x-glow { 0%, 100% { filter: drop-shadow(8px 8px 0 var(--x-amber)); } 50% { filter: drop-shadow(8px 8px 0 var(--x-amber)) drop-shadow(0 0 22px rgb(224 160 64 / 0.9)); } }
+      .x-secret__mark.is-pop { animation: x-pop 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.3) 3; }
+      @keyframes x-pop { 0%, 100% { transform: scale(1); filter: none; } 40% { transform: scale(1.14); filter: drop-shadow(0 0 10px rgb(224 160 64 / 0.9)); } }
+      @media (prefers-reduced-motion: reduce) { #x-secret-wrap.is-reward, #x-secret-wrap.is-reward .x-secret::after, .x-secret__mark.is-pop { animation: none; } }
+      .x-egg-fly { position: fixed; z-index: 10000; margin: 0; pointer-events: none; transform-origin: 50% 50%; filter: drop-shadow(0 0 14px rgb(224 160 64 / 0.55)); }
       @keyframes x-miss { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
       .x-egg__status { min-height: 2.6em; margin-top: 18px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b3b3b3; }
       .x-egg__status.is-bad { color: var(--x-amber); }
@@ -1489,6 +1498,15 @@
           board.classList.remove("is-focus", "is-miss", "is-sa");
           q.textContent = "?";
         }
+        function reward() {
+          var m = document.getElementById("x-secret-mark");
+          wrap.classList.remove("is-reward"); void wrap.offsetWidth; wrap.classList.add("is-reward");
+          m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
+          [0, 0.9, 1.8].forEach(function (d) {
+            NOTES.forEach(function (f, k) { mallet(f * 2, d ? 0.06 : 0.09, d + k * 0.07); });
+          });
+          setTimeout(function () { wrap.classList.remove("is-reward"); }, 3000);
+        }
         function win() {
           lock(true);
           say("In focus.");
@@ -1513,25 +1531,28 @@
             }
             close(true);
             wrap.hidden = false;
-            document.getElementById("off-the-clock").scrollIntoView({ behavior: "auto", block: "start" });
+            /* "instant" overrides the page's CSS smooth scrolling so the landing spot is known */
+            document.getElementById("off-the-clock").scrollIntoView({ behavior: "instant", block: "start" });
             document.getElementById("secret-h").focus({ preventScroll: true });
-            if (!fly) { mark.classList.add("is-landed"); return; }
-            requestAnimationFrame(function () {
-              var to = mark.getBoundingClientRect();
-              var k = to.width / from.width;
-              var dx = to.left - from.left, dy = to.top - from.top;
-              var a = fly.animate([
-                { transform: "translate(0,0) scale(1)", opacity: 1 },
-                { transform: "translate(" + dx * 0.45 + "px," + (dy * 0.45 - 60) + "px) scale(" + (1 + (k - 1) * 0.4) + ") rotate(-8deg)", opacity: 1, offset: 0.45 },
-                { transform: "translate(" + dx + "px," + dy + "px) scale(" + k + ")", opacity: 1 }
-              ], { duration: 1000, easing: "cubic-bezier(0.55, 0, 0.25, 1)", fill: "forwards" });
-              var land = function () {
-                mark.classList.add("is-landed");
-                mallet(NOTES[0], 0.1);
-                fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = function () { fly.remove(); };
-              };
-              a.onfinish = land;
-            });
+            if (!fly) { mark.classList.add("is-landed"); reward(); return; }
+            var t0 = 0, DURF = 1150;
+            function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+            function step(now) {
+              if (!t0) t0 = now;
+              var x = Math.min(1, (now - t0) / DURF), e = ease(x);
+              var to = mark.getBoundingClientRect(); /* tracked live, so it always lands on the mark */
+              var w = from.width + (to.width - from.width) * e;
+              var lift = Math.sin(Math.PI * x) * Math.min(120, window.innerHeight * 0.18);
+              fly.style.left = (from.left + (to.left - from.left) * e) + "px";
+              fly.style.top = (from.top + (to.top - from.top) * e - lift) + "px";
+              fly.style.width = w + "px"; fly.style.height = w + "px";
+              fly.style.transform = "rotate(" + (-10 * Math.sin(Math.PI * x)) + "deg)";
+              if (x < 1) { requestAnimationFrame(step); return; }
+              mark.classList.add("is-landed");
+              fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }).onfinish = function () { fly.remove(); };
+              reward();
+            }
+            requestAnimationFrame(step);
           }, 2300);
         }
         function miss() {
