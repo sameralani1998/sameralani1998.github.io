@@ -256,8 +256,8 @@
       .x-tl__go { justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--x-green); text-underline-offset: 3px; }
       .x-tl__go:hover { color: var(--x-green); }
       @media (min-width: 900px) {
-        .x-tl { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-        .x-tl::before { content: ""; position: absolute; top: 21px; left: calc(100% / 12); right: calc(100% / 12); height: 2px; background: var(--stroke-primary); box-shadow: inset 0 0 0 1px rgb(61 95 34 / 0.25); }
+        .x-tl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .x-tl::before { content: ""; position: absolute; top: 21px; left: calc(100% / 10); right: calc(100% / 10); height: 2px; background: var(--stroke-primary); box-shadow: inset 0 0 0 1px rgb(61 95 34 / 0.25); }
         .x-tl__tab { grid-row: 1; }
         .x-tl__tab:hover .x-tl__org, .x-tl__tab[aria-selected="true"] .x-tl__org { color: var(--x-green); }
         .x-tl__tab:hover .x-tl__node { transform: scale(1.2); }
@@ -281,7 +281,6 @@
         #tl-t2 { order: 3; } #tl-p2 { order: 4; }
         #tl-t3 { order: 5; } #tl-p3 { order: 6; }
         #tl-t4 { order: 7; } #tl-p4 { order: 8; }
-        #tl-t5 { order: 9; } #tl-p5 { order: 10; }
         #tl-t6 { order: 11; } #tl-p6 { order: 12; padding-bottom: 0; }
         .x-tl__tab:last-child .x-tl__node { background: var(--fill-primary); }
       }
@@ -442,6 +441,16 @@
       @media (max-width: 599px) { .x-casecard { --cut: 10px; } }
       .x-quote { grid-column: 1 / -1; margin: 4px 0 8px; padding: 2px 0 2px 16px; border-left: 2px solid var(--x-green); max-width: 52ch; }
       .x-quote blockquote { margin: 0; font: var(--weight-medium) var(--size-heading)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--text-primary); }
+      /* Section collapse toggle: a square cut-corner "+ / −" at the right end of each numbered label */
+      .x-tog { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); margin: -10px -7px -10px 0; padding: 0; border: 0; background: none; color: var(--x-green); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .x-tog__box { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--text-primary); background: var(--fill-primary-on); color: var(--text-primary); font: var(--weight-regular) 18px/1 var(--x-mono); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: background var(--dur-quick) ease, color var(--dur-quick) ease, border-color var(--dur-quick) ease; }
+      .x-tog:hover .x-tog__box { background: var(--x-green); border-color: var(--x-green); color: #ffffff; }
+      .x-tog[aria-expanded="false"] .x-tog__box { background: var(--fill-primary); border-color: var(--fill-primary); color: var(--text-primary-on); }
+      .x-tog:focus-visible { outline: 2px solid var(--x-green); outline-offset: -5px; }
+      .x-contact .x-tog__box { background: transparent; border-color: rgb(255 255 255 / 0.5); color: #ffffff; }
+      .x-contact .x-tog:hover .x-tog__box, .x-contact .x-tog[aria-expanded="false"] .x-tog__box { background: var(--x-green-lt); border-color: var(--x-green-lt); color: #0a0a0a; }
+      .x-contact .x-tog:focus-visible { outline-color: var(--x-green-lt); }
+      .x-collapsed { display: none !important; }
       .x-quote figcaption { margin-top: 8px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-grey); }
     </style>
   </head>
@@ -495,7 +504,6 @@
               <button class="x-tl__tab" type="button" role="tab" id="tl-t2" aria-controls="tl-p2" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2020–22</span><span class="x-tl__org">Circana</span></button>
               <button class="x-tl__tab" type="button" role="tab" id="tl-t3" aria-controls="tl-p3" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2023</span><span class="x-tl__org">Cross Court Analytics</span></button>
               <button class="x-tl__tab" type="button" role="tab" id="tl-t4" aria-controls="tl-p4" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2024–25</span><span class="x-tl__org">SPINS</span></button>
-              <button class="x-tl__tab" type="button" role="tab" id="tl-t5" aria-controls="tl-p5" aria-selected="false" tabindex="-1"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2025</span><span class="x-tl__org">Category analytics case</span></button>
               <button class="x-tl__tab" type="button" role="tab" id="tl-t6" aria-controls="tl-p6" aria-selected="true" tabindex="0"><span class="x-tl__node" aria-hidden="true"></span><span class="x-tl__year">2025–now</span><span class="x-tl__org">Nordic Naturals</span></button>
             </div>
             <div class="x-tl__panel" role="tabpanel" id="tl-p1" aria-labelledby="tl-t1">
@@ -529,14 +537,6 @@
                 <li>Led 80+ scoping calls with brand teams.</li>
                 <li>Built the data story that won one brand placement in 5+ new retailers.</li>
               </ul>
-            </div>
-            <div class="x-tl__panel" role="tabpanel" id="tl-p5" aria-labelledby="tl-t5">
-              <div><p class="x-tl__where">Plant-based yogurt, Retailer X</p><p class="x-tl__role">Senior Category Analyst · Interview case</p></div>
-              <ul>
-                <li>Diagnosed what’s driving plant-based yogurt growth from Nielsen POS (Total US Food, L52W).</li>
-                <li>Recommended a starter assortment in a 5-slide sell-in story.</li>
-              </ul>
-              <a class="x-tl__go" href="#case-02">See case study →</a>
             </div>
             <div class="x-tl__panel is-on" role="tabpanel" id="tl-p6" aria-labelledby="tl-t6">
               <div><p class="x-tl__where">Nordic Naturals</p><p class="x-tl__role">Senior Marketing Analyst · Pricing &amp; growth</p></div>
@@ -626,7 +626,7 @@
         <section class="section" id="work" aria-labelledby="work-h">
           <div class="head">
             <p class="x-label">03 / Featured work</p>
-            <h2 id="work-h">Selected work</h2>
+            <h2 id="work-h">Work Examples</h2>
             <p class="head__sub">Each case starts with a messy question and ends with a clear answer, from category deep-dives to executive reporting.</p>
           </div>
 
@@ -1122,6 +1122,63 @@
             select(tabs[n], true);
           });
         });
+      })();
+    </script>
+    <script>
+      /* Collapsible numbered sections: the header (label, title) stays; the rest hides. */
+      (function () {
+        var groups = [];
+        var n = 0;
+        function setup(section, label, body) {
+          body = body.filter(Boolean);
+          if (!label || !body.length) return;
+          var ids = body.map(function (el) { if (!el.id) el.id = "x-body-" + ++n; return el.id; });
+          var title = section.querySelector("h1, h2");
+          var name = title ? title.textContent.trim() : label.textContent.trim();
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "x-tog";
+          b.setAttribute("aria-expanded", "true");
+          b.setAttribute("aria-controls", ids.join(" "));
+          b.setAttribute("aria-label", "Collapse section: " + name);
+          b.innerHTML = '<span class="x-tog__box" aria-hidden="true">−</span>';
+          label.appendChild(b);
+          var g = { section: section, body: body, btn: b, name: name };
+          b.addEventListener("click", function () { set(g, b.getAttribute("aria-expanded") !== "true"); });
+          groups.push(g);
+        }
+        function set(g, open) {
+          g.btn.setAttribute("aria-expanded", open ? "true" : "false");
+          g.btn.setAttribute("aria-label", (open ? "Collapse" : "Expand") + " section: " + g.name);
+          g.btn.firstChild.textContent = open ? "−" : "+";
+          g.body.forEach(function (el) { el.classList.toggle("x-collapsed", !open); });
+        }
+        function after(el) { var out = []; while (el && (el = el.nextElementSibling)) out.push(el); return out; }
+
+        var hero = document.querySelector(".x-hero");
+        if (hero) setup(hero, hero.querySelector(".x-label"), after(hero.querySelector("h1")).concat([hero.querySelector(".x-head")]));
+        document.querySelectorAll(".x-cards > .section").forEach(function (s) {
+          var head = s.querySelector(":scope > .head");
+          if (head) setup(s, head.querySelector(".x-label"), after(head));
+        });
+        var contact = document.getElementById("contact");
+        if (contact) setup(contact, contact.querySelector(".x-label"), after(contact.querySelector("h2")));
+
+        function reveal(hash) {
+          if (!hash || hash.length < 2) return;
+          var t;
+          try { t = document.querySelector(hash); } catch (e) { return; }
+          if (!t) return;
+          groups.forEach(function (g) {
+            if (g.section === t || g.section.contains(t)) set(g, true);
+          });
+        }
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (a) reveal(a.getAttribute("href"));
+        }, true);
+        window.addEventListener("hashchange", function () { reveal(location.hash); });
+        reveal(location.hash);
       })();
     </script>
     <script>
