@@ -633,6 +633,14 @@
       .x-egg__board.is-focus .x-egg__b svg { opacity: 1; }
       .x-egg__board.is-focus .x-egg__q { color: var(--x-amber); }
       .x-egg__board.is-miss { animation: x-miss 320ms ease; }
+      .x-egg__sa { position: absolute; inset: 9%; width: 82%; height: 82%; opacity: 0; transform: scale(0.7); pointer-events: none; transition: opacity 380ms ease, transform 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+      .x-egg__q { transition: color 200ms ease, opacity 260ms ease, transform 260ms ease; }
+      .x-egg__board.is-sa .x-egg__q { opacity: 0; transform: scale(0.6); }
+      .x-egg__board.is-sa .x-egg__b svg { opacity: 0; transition: opacity 300ms ease 120ms; }
+      .x-egg__board.is-sa .x-egg__sa { opacity: 1; transform: scale(1); }
+      .x-secret__mark { display: block; width: 56px; height: 56px; margin: 0 0 14px; opacity: 0; }
+      .x-secret__mark.is-landed { opacity: 1; transition: opacity 220ms ease; }
+      .x-egg-fly { position: fixed; z-index: 10000; margin: 0; pointer-events: none; transform-origin: 0 0; filter: drop-shadow(0 0 14px rgb(224 160 64 / 0.55)); }
       @keyframes x-miss { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
       .x-egg__status { min-height: 2.6em; margin-top: 18px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b3b3b3; }
       .x-egg__status.is-bad { color: var(--x-amber); }
@@ -1169,6 +1177,7 @@
         <div class="x-shadow--lt" id="x-secret-wrap" hidden>
         <section class="x-secret" id="off-the-clock" aria-labelledby="secret-h">
           <div class="head">
+            <img class="x-secret__mark" id="x-secret-mark" src="mark-dark.svg" alt="" aria-hidden="true" width="56" height="56" />
             <p class="x-label">?= / Unlocked</p>
             <h2 id="secret-h" tabindex="-1">Off the clock</h2>
             <p class="head__sub">You found it. Outside of work, I write and I make music.</p>
@@ -1205,6 +1214,7 @@
           <button class="x-egg__b x-egg__b--br" type="button" data-i="2" aria-label="Bottom-right bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></button>
           <button class="x-egg__b x-egg__b--bl" type="button" data-i="3" aria-label="Bottom-left bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></button>
           <p class="x-egg__q" id="x-egg-q" aria-hidden="true">?</p>
+          <img class="x-egg__sa" id="x-egg-sa" src="mark-light.svg" alt="" aria-hidden="true" />
         </div>
         <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the corners, then tap them back.</p>
       </div>
@@ -1462,7 +1472,7 @@
         }
         function reset() {
           clearAll();
-          board.classList.remove("is-focus", "is-miss");
+          board.classList.remove("is-focus", "is-miss", "is-sa");
           q.textContent = "?";
         }
         function win() {
@@ -1472,13 +1482,43 @@
           mallet(NOTES[0] * 2, 0.1, 0.3 + 4 * 0.09);
           board.classList.add("is-focus");
           later(function () { q.textContent = "="; }, 380);
+          /* ? -> = -> the SA logo forms inside the converged brackets */
+          later(function () { board.classList.add("is-sa"); mallet(NOTES[2] * 2, 0.08); }, 1150);
           later(function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var sa = document.getElementById("x-egg-sa");
+            var mark = document.getElementById("x-secret-mark");
+            var from = sa.getBoundingClientRect();
+            var fly = null;
+            if (!reduce && document.body.animate && from.width) {
+              fly = document.createElement("img");
+              fly.src = "mark-light.svg"; fly.alt = ""; fly.className = "x-egg-fly";
+              fly.style.left = from.left + "px"; fly.style.top = from.top + "px";
+              fly.style.width = from.width + "px"; fly.style.height = from.height + "px";
+              document.body.appendChild(fly);
+            }
             close(true);
             wrap.hidden = false;
-            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            document.getElementById("off-the-clock").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            document.getElementById("off-the-clock").scrollIntoView({ behavior: "auto", block: "start" });
             document.getElementById("secret-h").focus({ preventScroll: true });
-          }, 1400);
+            if (!fly) { mark.classList.add("is-landed"); return; }
+            requestAnimationFrame(function () {
+              var to = mark.getBoundingClientRect();
+              var k = to.width / from.width;
+              var dx = to.left - from.left, dy = to.top - from.top;
+              var a = fly.animate([
+                { transform: "translate(0,0) scale(1)", opacity: 1 },
+                { transform: "translate(" + dx * 0.45 + "px," + (dy * 0.45 - 60) + "px) scale(" + (1 + (k - 1) * 0.4) + ") rotate(-8deg)", opacity: 1, offset: 0.45 },
+                { transform: "translate(" + dx + "px," + dy + "px) scale(" + k + ")", opacity: 1 }
+              ], { duration: 1000, easing: "cubic-bezier(0.55, 0, 0.25, 1)", fill: "forwards" });
+              var land = function () {
+                mark.classList.add("is-landed");
+                mallet(NOTES[0], 0.1);
+                fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = function () { fly.remove(); };
+              };
+              a.onfinish = land;
+            });
+          }, 2300);
         }
         function miss() {
           lock(true);
