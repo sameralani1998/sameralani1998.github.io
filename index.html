@@ -1397,10 +1397,37 @@
         /* Soft marimba: corners clockwise from top-left play root, 3rd, 5th, 7th of Cmaj7 */
         var NOTES = [523.25, 659.25, 783.99, 987.77];
         var actx = null;
+        var unlocked = false, silentEl = null;
+        function silentWav() {
+          /* 0.25 s of silence, 8 kHz mono 8-bit, built in code (no file) */
+          var n = 2000, buf = new Uint8Array(44 + n), dv = new DataView(buf.buffer);
+          function str(o, t) { for (var i = 0; i < t.length; i++) buf[o + i] = t.charCodeAt(i); }
+          str(0, "RIFF"); dv.setUint32(4, 36 + n, true); str(8, "WAVEfmt "); dv.setUint32(16, 16, true);
+          dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true);
+          dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); str(36, "data"); dv.setUint32(40, n, true);
+          for (var i = 0; i < n; i++) buf[44 + i] = 128;
+          var bin = ""; for (i = 0; i < buf.length; i++) bin += String.fromCharCode(buf[i]);
+          return "data:audio/wav;base64," + btoa(bin);
+        }
         function audio() {
           if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
-          if (actx.state === "suspended") actx.resume();
+          if (actx.state !== "running" && actx.resume) actx.resume();
           return actx;
+        }
+        /* Call inside a tap: unlocks audio on iPhone/Android and lets it play with the ringer switch on silent */
+        function unlockAudio() {
+          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+          var c = audio(); if (!c) return;
+          if (unlocked) return;
+          unlocked = true;
+          try {
+            var src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050);
+            src.connect(c.destination); (src.start ? src.start(0) : src.noteOn(0));
+          } catch (e) {}
+          try {
+            silentEl = new Audio(silentWav()); silentEl.setAttribute("playsinline", ""); silentEl.loop = true; silentEl.volume = 0.01;
+            var pr = silentEl.play(); if (pr && pr.catch) pr.catch(function () {});
+          } catch (e) {}
         }
         function mallet(freq, vol, when) {
           var c = audio(); if (!c) return;
@@ -1455,6 +1482,8 @@
           board.classList.remove("is-miss"); void board.offsetWidth; board.classList.add("is-miss");
           later(function () { startRound(0); }, 1400);
         }
+        board.addEventListener("pointerdown", unlockAudio);
+        board.addEventListener("touchend", unlockAudio);
         pads.forEach(function (p) {
           p.addEventListener("click", function () {
             if (!accepting) return;
@@ -1473,7 +1502,7 @@
         var lastFocus = null;
         function open() {
           lastFocus = document.activeElement;
-          audio();
+          unlocked = false; unlockAudio();
           reset();
           dlg.hidden = false;
           document.documentElement.style.overflow = "hidden";
@@ -1485,6 +1514,7 @@
           if (dlg.hidden) return;
           clearAll();
           lock(true);
+          if (silentEl) { try { silentEl.pause(); } catch (e) {} silentEl = null; }
           dlg.hidden = true;
           document.documentElement.style.overflow = "";
           if (!won && lastFocus && lastFocus.focus) lastFocus.focus();
