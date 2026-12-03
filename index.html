@@ -554,6 +554,70 @@
         html, body { overflow-x: hidden; }
         @supports (overflow: clip) { html, body { overflow-x: clip; } }
       }
+      /* Certificates: education-style grey cards with a small thumbnail, facts and two buttons */
+      .x-cert { display: flex; flex-direction: column; gap: 0; min-width: 0; clip-path: var(--x-cut); }
+      .x-cert__thumb { display: block; margin: 0 0 16px; width: min(100%, 220px); }
+      .x-cert__thumb img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--stroke-secondary); background: #ffffff; }
+      .x-cert__org { font-size: var(--size-small); color: var(--text-primary); }
+      .x-cert__meta { margin: 10px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--stroke-secondary); }
+      .x-cert__meta dt, .x-cert__meta dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--stroke-secondary); font-size: var(--size-small); }
+      .x-cert__meta dt { padding-right: 14px; font: var(--weight-regular) var(--size-caption)/1.6 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-grey); }
+      .x-cert__meta dd { overflow-wrap: anywhere; }
+      .x-cert .x-case__ctas { margin-top: auto; padding-top: 18px; gap: 10px; }
+      @media (max-width: 599px) {
+        .x-cert, .x-cert > * { min-width: 0; max-width: 100%; }
+        .x-cert .x-case__ctas .x-btn { flex: 1 1 100%; width: 100%; justify-content: center; }
+      }
+
+      /* Easter egg: tiny bracket trigger in the footer, a focus mini-game, and the hidden section */
+      .x-egg-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); margin: -14px 0; padding: 0; border: 0; background: none; color: var(--x-amber); opacity: 0.55; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: opacity var(--dur-quick) ease; }
+      .x-egg-btn:hover, .x-egg-btn:focus-visible { opacity: 1; }
+      .x-egg-btn:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -4px; }
+      .x-egg-btn svg { width: 16px; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 0.9; stroke-linecap: square; }
+      .x-egg-btn text { fill: currentColor; stroke: none; font: 7px var(--x-mono); }
+      .x-egg { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; background: rgb(10 14 26 / 0.72); -webkit-backdrop-filter: var(--hark-blur); backdrop-filter: var(--hark-blur); }
+      .x-egg[hidden] { display: none; }
+      .x-egg__panel { position: relative; box-sizing: border-box; width: min(360px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 20px 20px; background: var(--x-navy); color: #ffffff; clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); text-align: center; }
+      .x-egg__panel .x-label { color: var(--x-amber); padding-right: 40px; white-space: normal; }
+      .x-egg__panel .x-label::after { background: rgb(255 255 255 / 0.16); }
+      .x-egg__panel h2 { margin-top: 12px; font: var(--weight-medium) clamp(20px, 6vw, 24px)/1.15 var(--sans); letter-spacing: -0.01em; }
+      .x-egg__close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: none; color: #ffffff; font: var(--weight-regular) 22px/1 var(--sans); cursor: pointer; }
+      .x-egg__close:hover { color: var(--x-amber); }
+      .x-egg__close:focus-visible, .x-egg__b:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -3px; }
+      .x-egg__board { position: relative; width: min(240px, 100%); aspect-ratio: 1; margin: 20px auto 0; touch-action: manipulation; }
+      .x-egg__b { position: absolute; width: 40%; height: 40%; padding: 0; border: 0; background: none; color: var(--x-amber); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1); }
+      .x-egg__b svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: square; opacity: 0.32; transition: opacity 120ms ease, filter 120ms ease; }
+      .x-egg__b.is-lit svg { opacity: 1; filter: drop-shadow(0 0 10px rgb(224 160 64 / 0.85)); }
+      .x-egg__b[disabled] { cursor: default; }
+      .x-egg__b--tl { top: 0; left: 0; }
+      .x-egg__b--tr { top: 0; right: 0; }
+      .x-egg__b--br { bottom: 0; right: 0; }
+      .x-egg__b--bl { bottom: 0; left: 0; }
+      .x-egg__q { position: absolute; inset: 30%; display: grid; place-items: center; margin: 0; font: var(--weight-regular) clamp(40px, 14vw, 56px)/1 var(--x-mono); color: #ffffff; pointer-events: none; transition: color 200ms ease; }
+      .x-egg__board.is-focus .x-egg__b--tl { transform: translate(18%, 18%); }
+      .x-egg__board.is-focus .x-egg__b--tr { transform: translate(-18%, 18%); }
+      .x-egg__board.is-focus .x-egg__b--br { transform: translate(-18%, -18%); }
+      .x-egg__board.is-focus .x-egg__b--bl { transform: translate(18%, -18%); }
+      .x-egg__board.is-focus .x-egg__b svg { opacity: 1; }
+      .x-egg__board.is-focus .x-egg__q { color: var(--x-amber); }
+      .x-egg__board.is-miss { animation: x-miss 320ms ease; }
+      @keyframes x-miss { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+      .x-egg__status { min-height: 2.6em; margin-top: 18px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b3b3b3; }
+      .x-egg__status.is-bad { color: var(--x-amber); }
+      @media (prefers-reduced-motion: reduce) { .x-egg__b, .x-egg__b svg { transition: none; } .x-egg__board.is-miss { animation: none; } }
+      .x-secret { position: relative; padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 48px); background: var(--x-paper); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); scroll-margin-top: 80px; }
+      .x-secret::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--x-amber); }
+      .x-secret h2:focus { outline: none; }
+      .x-secret .head__sub { color: var(--text-secondary); }
+      .x-secret .cards > div { display: flex; flex-direction: column; background: #ffffff; clip-path: var(--x-cut); }
+      .x-secret .cards p { color: var(--text-secondary); }
+      .x-secret .x-case__ctas { margin-top: auto; padding-top: 18px; }
+      @media (max-width: 599px) {
+        .x-secret { padding: 28px 16px; }
+        .x-secret, .x-secret * { min-width: 0; max-width: 100%; }
+        .x-secret .x-case__ctas .x-btn { flex: 1 1 100%; width: 100%; justify-content: center; }
+        .x-egg__panel { padding: 20px 16px 16px; }
+      }
       @media (max-width: 374px) {
         .x-tiles { grid-template-columns: minmax(0, 1fr); }
         .x-hero { padding-left: 16px; padding-right: 16px; }
@@ -574,6 +638,7 @@
             <a href="#work">Work</a>
             <a href="#resume">Resume</a>
             <a href="#toolkit">Toolkit</a>
+            <a href="#certificates">Certificates</a>
             <a href="#contact">Contact</a>
           </nav>
         </div>
@@ -989,12 +1054,47 @@
             </div>
           </div>
         </section>
+
+        <section class="section" id="certificates" aria-labelledby="cert-h">
+          <div class="head">
+            <p class="x-label">07 / Certificates</p>
+            <h2 id="cert-h">Continued learning, verified.</h2>
+          </div>
+          <div class="cards">
+            <div class="x-cert">
+              <a class="x-cert__thumb" href="MIT-Sloan-AI-Business-Strategy-Certificate-Samer-Al-Ani.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cert-mit-thumb.png" alt="" width="936" height="662" loading="lazy" /></a>
+              <h3>Artificial Intelligence: Implications for Business Strategy</h3>
+              <p class="x-cert__org">MIT Sloan School of Management · Executive Program</p>
+              <dl class="x-cert__meta">
+                <dt>Issued</dt><dd>July 2024 · does not expire</dd>
+                <dt>Credential ID</dt><dd class="x-mono">108891061</dd>
+              </dl>
+              <div class="x-case__ctas">
+                <a class="x-btn x-btn--solid" href="MIT-Sloan-AI-Business-Strategy-Certificate-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View certificate (PDF) <span aria-hidden="true">↗</span></a>
+                <a class="x-btn" href="https://mitsloan.credential.getsmarter.com/39691961-03ca-4d79-90f4-7c4c665cc38c" target="_blank" rel="noopener">Verify credential <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div class="x-cert">
+              <a class="x-cert__thumb" href="SQL-Essential-Training-Certificate-Samer-Al-Ani.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="cert-sql-thumb.jpg" alt="" width="640" height="495" loading="lazy" /></a>
+              <h3>SQL Essential Training</h3>
+              <p class="x-cert__org">LinkedIn Learning</p>
+              <dl class="x-cert__meta">
+                <dt>Completed</dt><dd>September 2024</dd>
+                <dt>Course length</dt><dd class="x-mono">4h 34m</dd>
+              </dl>
+              <div class="x-case__ctas">
+                <a class="x-btn x-btn--solid" href="SQL-Essential-Training-Certificate-Samer-Al-Ani.pdf" target="_blank" rel="noopener">View certificate (PDF) <span aria-hidden="true">↗</span></a>
+                <a class="x-btn" href="https://www.linkedin.com/learning/certificates/1433b052672f0dc574aa714ef07666b7b1f6bbb24abe4bb61923093e59daa38d" target="_blank" rel="noopener">Verify credential <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
         </div>
 
         <div class="x-shadow--lt">
         <section class="x-contact" id="contact" aria-labelledby="contact-h">
           <img src="logo-light.svg" alt="Samer Al-Ani" />
-          <p class="x-label">07 / Contact</p>
+          <p class="x-label">08 / Contact</p>
           <h2 id="contact-h">What are you solving for<b>?</b></h2>
           <div class="x-contact__links">
             <a href="mailto:sameralani@gmail.com"><small>Email</small><strong>sameralani@gmail.com</strong></a>
@@ -1002,11 +1102,54 @@
           </div>
           <footer class="x-contact__foot">
             <p>© 2026 Samer Al-Ani</p>
+            <button class="x-egg-btn" type="button" id="x-egg-open" aria-label="Secret" aria-haspopup="dialog"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M0.3 3V0.3H3M9 0.3H11.7V3M11.7 9V11.7H9M3 11.7H0.3V9"/><text x="6" y="8.4" text-anchor="middle">?</text></svg></button>
             <a href="#top">Back to top ↑</a>
           </footer>
         </section>
         </div>
+
+        <div class="x-shadow--lt" id="x-secret-wrap" hidden>
+        <section class="x-secret" id="off-the-clock" aria-labelledby="secret-h">
+          <div class="head">
+            <p class="x-label">?= / Unlocked</p>
+            <h2 id="secret-h" tabindex="-1">Off the clock</h2>
+            <p class="head__sub">You found it. Outside of work, I write and I make music.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>The Future of Yesterday</h3>
+              <p>Long-form essays seeking truths of tomorrow through the past, on freedom, money, technology, health and what squash taught me about learning.</p>
+              <div class="x-case__ctas">
+                <a class="x-btn x-btn--solid" href="https://www.futureofyesterday.blog" target="_blank" rel="noopener">Read the blog <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <div>
+              <h3>Nu Theory</h3>
+              <p>My music on SoundCloud.</p>
+              <div class="x-case__ctas">
+                <a class="x-btn x-btn--solid" href="https://soundcloud.com/nutheoryofficial" target="_blank" rel="noopener">Listen on SoundCloud <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        </div>
       </main>
+    </div>
+
+    <div class="x-egg" id="x-egg" role="dialog" aria-modal="true" aria-labelledby="x-egg-h" hidden>
+      <div class="x-egg__panel">
+        <p class="x-label">Secret · 3 rounds</p>
+        <button class="x-egg__close" type="button" id="x-egg-close" aria-label="Close">×</button>
+        <h2 id="x-egg-h">Bring it into focus</h2>
+        <div class="x-egg__board" id="x-egg-board">
+          <button class="x-egg__b x-egg__b--tl" type="button" data-i="0" aria-label="Top-left bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 70V8H70"/></svg></button>
+          <button class="x-egg__b x-egg__b--tr" type="button" data-i="1" aria-label="Top-right bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></button>
+          <button class="x-egg__b x-egg__b--br" type="button" data-i="2" aria-label="Bottom-right bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></button>
+          <button class="x-egg__b x-egg__b--bl" type="button" data-i="3" aria-label="Bottom-left bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></button>
+          <p class="x-egg__q" id="x-egg-q" aria-hidden="true">?</p>
+        </div>
+        <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the corners, then tap them back.</p>
+      </div>
     </div>
 
     <script src="hark.js"></script>
@@ -1172,6 +1315,108 @@
         }, true);
         window.addEventListener("hashchange", function () { reveal(location.hash); });
         reveal(location.hash);
+      })();
+    </script>
+    <script>
+      /* Easter egg: Simon-style "Bring it into focus" with the logo's four corner brackets */
+      (function () {
+        var openBtn = document.getElementById("x-egg-open");
+        var dlg = document.getElementById("x-egg");
+        if (!openBtn || !dlg) return;
+        var closeBtn = document.getElementById("x-egg-close");
+        var board = document.getElementById("x-egg-board");
+        var q = document.getElementById("x-egg-q");
+        var status = document.getElementById("x-egg-status");
+        var wrap = document.getElementById("x-secret-wrap");
+        var pads = [].slice.call(board.querySelectorAll(".x-egg__b"));
+        var LENGTHS = [3, 4, 5];
+        var round = 0, seq = [], pos = 0, accepting = false, gen = 0, timers = [];
+
+        function later(fn, ms) { var g = gen; timers.push(setTimeout(function () { if (g === gen) fn(); }, ms)); }
+        function clearAll() { gen++; timers.forEach(clearTimeout); timers = []; pads.forEach(function (p) { p.classList.remove("is-lit"); }); }
+        function say(t, bad) { status.textContent = t; status.classList.toggle("is-bad", !!bad); }
+        function lock(on) { accepting = !on; pads.forEach(function (p) { p.disabled = on; }); }
+        function flash(i, ms) { pads[i].classList.add("is-lit"); later(function () { pads[i].classList.remove("is-lit"); }, ms); }
+
+        function startRound(r) {
+          round = r; pos = 0; seq = [];
+          for (var k = 0; k < LENGTHS[r]; k++) seq.push(Math.floor(Math.random() * 4));
+          lock(true);
+          say("Round " + (r + 1) + " of 3 · Watch");
+          var t = 700;
+          seq.forEach(function (i) { later(function () { flash(i, 420); }, t); t += 640; });
+          later(function () { lock(false); say("Round " + (r + 1) + " of 3 · Your turn"); }, t);
+        }
+        function reset() {
+          clearAll();
+          board.classList.remove("is-focus", "is-miss");
+          q.textContent = "?";
+        }
+        function win() {
+          lock(true);
+          say("In focus.");
+          board.classList.add("is-focus");
+          later(function () { q.textContent = "="; }, 380);
+          later(function () {
+            close(true);
+            wrap.hidden = false;
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            document.getElementById("off-the-clock").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+            document.getElementById("secret-h").focus({ preventScroll: true });
+          }, 1400);
+        }
+        function miss() {
+          lock(true);
+          say("Out of focus. Try again.", true);
+          board.classList.remove("is-miss"); void board.offsetWidth; board.classList.add("is-miss");
+          later(function () { startRound(0); }, 1400);
+        }
+        pads.forEach(function (p) {
+          p.addEventListener("click", function () {
+            if (!accepting) return;
+            var i = +p.getAttribute("data-i");
+            flash(i, 220);
+            if (i !== seq[pos]) { miss(); return; }
+            pos++;
+            if (pos < seq.length) return;
+            lock(true);
+            if (round === LENGTHS.length - 1) { later(win, 260); return; }
+            say("Sharper. Next round.");
+            later(function () { startRound(round + 1); }, 700);
+          });
+        });
+
+        var lastFocus = null;
+        function open() {
+          lastFocus = document.activeElement;
+          reset();
+          dlg.hidden = false;
+          document.documentElement.style.overflow = "hidden";
+          closeBtn.focus();
+          say("Watch the corners, then tap them back.");
+          later(function () { startRound(0); }, 500);
+        }
+        function close(won) {
+          if (dlg.hidden) return;
+          clearAll();
+          lock(true);
+          dlg.hidden = true;
+          document.documentElement.style.overflow = "";
+          if (!won && lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        openBtn.addEventListener("click", open);
+        closeBtn.addEventListener("click", function () { close(false); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) close(false); });
+        document.addEventListener("keydown", function (e) {
+          if (dlg.hidden) return;
+          if (e.key === "Escape") { e.preventDefault(); close(false); return; }
+          if (e.key === "Tab") {
+            var f = [closeBtn].concat(pads.filter(function (p) { return !p.disabled; }));
+            var idx = f.indexOf(document.activeElement);
+            e.preventDefault();
+            f[(idx + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+          }
+        });
       })();
     </script>
   </body>
