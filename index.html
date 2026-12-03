@@ -1545,7 +1545,7 @@
           cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           scale = Math.sqrt((W * H) / (1440 * 900));
-          var n = Math.max(70, Math.min(110, Math.round((W * H) / 14000)));
+          var n = Math.max(119, Math.min(187, Math.round((W * H) / 8235)));
           nodes.forEach(function (d) { d.x *= W / oldW; d.y *= H / oldH; });
           while (nodes.length < n) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28 });
           if (nodes.length > n) { nodes.length = n; pulses = []; }
