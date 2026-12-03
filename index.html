@@ -526,7 +526,7 @@
           <nav class="x-nav__links" aria-label="Sections">
             <a href="#framework">How I work</a>
             <a href="#work">Work</a>
-            <a href="#experience">Experience</a>
+            <a href="#resume">Resume</a>
             <a href="#toolkit">Toolkit</a>
             <a href="#contact">Contact</a>
           </nav>
@@ -537,7 +537,7 @@
         <div class="x-frame">
         <div class="x-shadow">
         <section class="x-hero" aria-labelledby="name">
-          <p class="x-label">00 / Portfolio</p>
+          <p class="x-label">00 / About Me</p>
           <div class="x-hero__copy">
             <h1 id="name">Samer Al-Ani</h1>
             <p class="x-hero__title">Business decisions · Analytics · Strategy</p>
@@ -950,82 +950,15 @@
           </article>
         </section>
 
-        <section class="section" id="experience" aria-labelledby="exp-h">
+        <section class="section" id="resume" aria-labelledby="resume-h">
           <div class="head">
-            <p class="x-label">04 / Experience</p>
-            <h2 id="exp-h">Every role starts with the right question.</h2>
-            <p class="head__sub">From POS, panel and survey data to what’s happening, who’s buying and why, then a clear direction the team can act on.</p>
+            <p class="x-label">04 / Resume</p>
+            <h2 id="resume-h">The full picture on one page.</h2>
           </div>
-          <ol class="timeline">
-            <li class="is-current">
-              <p class="timeline__when x-mono">Aug 2025 – Present</p>
-              <div class="timeline__what">
-                <p class="x-co">Nordic Naturals</p>
-                <p class="x-role">Senior Marketing Analyst</p>
-                <p class="x-desc">Blends POS, panel, and survey data to guide executives on pricing, portfolio, and growth decisions in VMS.</p>
-                <ul>
-                  <li>Informed a 7% price increase through elasticity analysis, competitive benchmarking, and pricing-structure work.</li>
-                  <li>Sized the Amazon growth opportunity and led an Omega-3 innovation assessment and SKU rationalization.</li>
-                  <li>Ran a new, lapsed, and retained customer survey and an AI brand-tracking funnel analysis.</li>
-                  <li>Brought in Numerator and leads Numerator, SPINS, and Nielsen vendor partnerships; built Costco sell-in stories and trains teams on POS and panel data.</li>
-                  <li>Designed and owns monthly KPI reporting for the executive leadership team (see <a class="link" href="#work">Case study 01</a>).</li>
-                </ul>
-              </div>
-              <p><span class="chip chip--solid">Current</span></p>
-            </li>
-            <li>
-              <p class="timeline__when x-mono">Apr 2024 – Aug 2025</p>
-              <div class="timeline__what">
-                <p class="x-co">SPINS</p>
-                <p class="x-role">Client Insights Senior Analyst</p>
-                <p class="x-desc">Turned SPINS POS and panel data into category reviews and sell stories for better-for-you CPG brands.</p>
-                <ul>
-                  <li>Delivered 120+ fast-turn projects for 50+ brands.</li>
-                  <li>Led 80+ scoping calls with brand teams to frame business questions and learning plans.</li>
-                  <li>Built the data story that won one brand placement in 5+ new retailers.</li>
-                  <li>Trained new hires, contractors, and brand partners on SPINS data.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when x-mono">Oct 2023 – Apr 2024</p>
-              <div class="timeline__what">
-                <p class="x-co">Cross Court Analytics</p>
-                <p class="x-role">Analyst</p>
-                <p class="x-desc">Transformed raw squash match data into presentation decks and interactive dashboards.</p>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when x-mono">Jun 2020 – Jun 2022</p>
-              <div class="timeline__what">
-                <p class="x-co">Circana</p>
-                <p class="x-role">Account Associate <span class="pill x-mono">Jun 2020 – Jun 2022</span></p>
-                <p class="x-role">Summer Associate <span class="pill x-mono">Jun – Sep 2019</span></p>
-                <p class="x-desc">Answered food and beverage brand teams’ most pressing questions with consumer panel analyses.</p>
-                <ul>
-                  <li>Co-created a $50,000 consumer cohort analysis and presented 30+ decks to brand stakeholders and decision-makers.</li>
-                  <li>Managed 5+ accounts worth $375,000+ a year.</li>
-                  <li>Wrote 20+ project scopes and ran data extraction for 50+ projects.</li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when x-mono">Nov 2018 – Feb 2019</p>
-              <div class="timeline__what">
-                <p class="x-co">Coca-Cola</p>
-                <p class="x-role">Marketing Intern</p>
-                <p class="x-desc">Co-built and pitched an integrated marketing campaign to region managers for an under-performing brand.</p>
-              </div>
-            </li>
-            <li>
-              <p class="timeline__when x-mono">Jun – Aug 2018</p>
-              <div class="timeline__what">
-                <p class="x-co">Zomato</p>
-                <p class="x-role">Content and Sales Intern</p>
-                <p class="x-desc">Onboarded 20+ restaurants onto the delivery app and gathered consumer insights through customer calls.</p>
-              </div>
-            </li>
-          </ol>
+          <div class="x-case__ctas">
+            <a class="x-btn x-btn--solid x-btn--lg" href="Samer-Al-Ani-Resume.pdf" download>Download resume (PDF) <span aria-hidden="true">↓</span></a>
+            <a class="x-btn x-btn--lg" href="Samer-Al-Ani-Resume.pdf" target="_blank" rel="noopener">View <span aria-hidden="true">↗</span></a>
+          </div>
         </section>
 
         <section class="section" id="toolkit" aria-labelledby="kit-h">
@@ -1295,8 +1228,6 @@
           if (first) first.addEventListener("finish", function () { g.anims = []; });
         }
 
-        var hero = document.querySelector(".x-hero");
-        if (hero) setup(hero, hero.querySelector(":scope > .x-label"));
         document.querySelectorAll(".x-cards > .section").forEach(function (s) {
           var head = s.querySelector(":scope > .head");
           if (head) setup(s, head.querySelector(".x-label"));
