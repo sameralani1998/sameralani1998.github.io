@@ -683,13 +683,19 @@
       .x-egg-fly { position: fixed; z-index: 10000; margin: 0; pointer-events: none; transform-origin: 50% 50%; filter: drop-shadow(0 0 14px rgb(224 160 64 / 0.55)); }
       @keyframes x-miss { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
       .x-egg__n { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; transition: opacity 260ms ease; }
-      .x-egg__n i { display: block; width: 14px; height: 14px; background: var(--x-amber); opacity: 0.4; transition: opacity 120ms ease, transform 120ms ease, filter 120ms ease; }
-      .x-egg__n:hover:not([disabled]) i { opacity: 0.7; }
-      .x-egg__n.is-lit i { opacity: 1; transform: scale(1.35); filter: drop-shadow(0 0 8px rgb(224 160 64 / 0.9)); }
+      .x-egg__n i { position: relative; display: block; width: 22px; height: 22px; border: 1.5px solid rgb(224 160 64 / 0.55); border-radius: 50%; background: var(--x-navy); box-sizing: border-box; transition: border-color 120ms ease, transform 120ms ease, filter 120ms ease; }
+      .x-egg__n i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--x-amber); opacity: 0.45; transition: opacity 120ms ease; }
+      .x-egg__n:hover:not([disabled]) i { border-color: var(--x-amber); }
+      .x-egg__n:hover:not([disabled]) i::after { opacity: 0.75; }
+      .x-egg__n.is-lit i { border-color: var(--x-amber); transform: scale(1.3); filter: drop-shadow(0 0 8px rgb(224 160 64 / 0.9)); }
       .x-egg__n[disabled] { cursor: default; }
       .x-egg__n:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -6px; }
       .x-egg__lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; transition: opacity 260ms ease; }
       .x-egg__lines line { stroke: var(--x-amber); stroke-width: 1.6; stroke-linecap: square; stroke-dasharray: 100; stroke-dashoffset: 100; animation: x-link 260ms ease-out forwards; }
+            .x-egg__n.is-lit i::after { opacity: 1; }
+      .x-egg__mesh { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 260ms ease; }
+      .x-egg__mesh line { stroke: rgb(255 255 255 / 0.1); stroke-width: 0.5; }
+      .x-egg__board.is-focus .x-egg__mesh { opacity: 0; }
       @keyframes x-link { to { stroke-dashoffset: 0; } }
       .x-egg__q { opacity: 0; }
       .x-egg__board.is-focus .x-egg__q { opacity: 1; }
@@ -1258,6 +1264,7 @@
           <span class="x-egg__b x-egg__b--tr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></span>
           <span class="x-egg__b x-egg__b--br" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></span>
           <span class="x-egg__b x-egg__b--bl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></span>
+          <svg class="x-egg__mesh" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><line x1="50.0" y1="22.0" x2="76.6" y2="41.3"/><line x1="50.0" y1="22.0" x2="66.5" y2="72.7"/><line x1="50.0" y1="22.0" x2="33.5" y2="72.7"/><line x1="50.0" y1="22.0" x2="23.4" y2="41.3"/><line x1="76.6" y1="41.3" x2="66.5" y2="72.7"/><line x1="76.6" y1="41.3" x2="33.5" y2="72.7"/><line x1="76.6" y1="41.3" x2="23.4" y2="41.3"/><line x1="66.5" y1="72.7" x2="33.5" y2="72.7"/><line x1="66.5" y1="72.7" x2="23.4" y2="41.3"/><line x1="33.5" y1="72.7" x2="23.4" y2="41.3"/></svg>
           <svg class="x-egg__lines" id="x-egg-lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
           <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="22.0" style="left:50.0%;top:22.0%" aria-label="Top dot" disabled><i></i></button>
           <button class="x-egg__n" type="button" data-i="1" data-x="76.6" data-y="41.3" style="left:76.6%;top:41.3%" aria-label="Upper right dot" disabled><i></i></button>
@@ -1526,7 +1533,20 @@
         function startRound(r) {
           round = r; pos = 0; seq = [];
           clearLines();
-          for (var k = 0; k < LENGTHS[r]; k++) { var n; do { n = Math.floor(Math.random() * pads.length); } while (k && n === seq[k - 1]); seq.push(n); }
+          var N = pads.length;
+          /* A path whose every link is a new pair of dots: no edge is ever retraced in either direction */
+          for (var tries = 0; tries < 200; tries++) {
+            seq = [Math.floor(Math.random() * N)];
+            var used = {};
+            while (seq.length < LENGTHS[r]) {
+              var cur = seq[seq.length - 1], opts = [];
+              for (var n = 0; n < N; n++) { var key = Math.min(cur, n) + "-" + Math.max(cur, n); if (n !== cur && !used[key]) opts.push(n); }
+              if (!opts.length) break;
+              var nx = opts[Math.floor(Math.random() * opts.length)];
+              used[Math.min(cur, nx) + "-" + Math.max(cur, nx)] = 1; seq.push(nx);
+            }
+            if (seq.length === LENGTHS[r]) break;
+          }
           lock(true);
           say("Round " + (r + 1) + " of 3 · Watch");
           var t = 700;
