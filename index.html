@@ -685,16 +685,15 @@
       .x-egg__n { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; transition: opacity 260ms ease; }
       .x-egg__n i { position: relative; display: block; width: 22px; height: 22px; border: 1.5px solid rgb(224 160 64 / 0.55); border-radius: 50%; background: var(--x-navy); box-sizing: border-box; transition: border-color 120ms ease, transform 120ms ease, filter 120ms ease; }
       .x-egg__n i::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--x-amber); opacity: 0.45; transition: opacity 120ms ease; }
-      .x-egg__n:hover:not([disabled]) i { border-color: var(--x-amber); }
-      .x-egg__n:hover:not([disabled]) i::after { opacity: 0.75; }
+      @media (hover: hover) and (pointer: fine) { .x-egg__n:hover:not([disabled]) i { border-color: var(--x-amber); } .x-egg__n:hover:not([disabled]) i::after { opacity: 0.75; } }
       .x-egg__n.is-lit i { border-color: var(--x-amber); transform: scale(1.3); filter: drop-shadow(0 0 8px rgb(224 160 64 / 0.9)); }
       .x-egg__n[disabled] { cursor: default; }
-      .x-egg__n:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -6px; }
+      .x-egg__n:focus { outline: none; } .x-egg__n:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -6px; }
       .x-egg__lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; transition: opacity 260ms ease; }
       .x-egg__lines line { stroke: var(--x-amber); stroke-width: 1.6; stroke-linecap: square; stroke-dasharray: 100; stroke-dashoffset: 100; animation: x-link 260ms ease-out forwards; }
             .x-egg__n.is-lit i::after { opacity: 1; }
       .x-egg__mesh { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 260ms ease; }
-      .x-egg__mesh line { stroke: rgb(255 255 255 / 0.1); stroke-width: 0.5; }
+      .x-egg__mesh line { stroke: rgb(255 255 255 / 0.14); stroke-width: 0.6; }
       .x-egg__board.is-focus .x-egg__mesh { opacity: 0; }
       @keyframes x-link { to { stroke-dashoffset: 0; } }
       .x-egg__q { opacity: 0; }
@@ -1264,13 +1263,16 @@
           <span class="x-egg__b x-egg__b--tr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></span>
           <span class="x-egg__b x-egg__b--br" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></span>
           <span class="x-egg__b x-egg__b--bl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></span>
-          <svg class="x-egg__mesh" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><line x1="50.0" y1="22.0" x2="76.6" y2="41.3"/><line x1="50.0" y1="22.0" x2="66.5" y2="72.7"/><line x1="50.0" y1="22.0" x2="33.5" y2="72.7"/><line x1="50.0" y1="22.0" x2="23.4" y2="41.3"/><line x1="76.6" y1="41.3" x2="66.5" y2="72.7"/><line x1="76.6" y1="41.3" x2="33.5" y2="72.7"/><line x1="76.6" y1="41.3" x2="23.4" y2="41.3"/><line x1="66.5" y1="72.7" x2="33.5" y2="72.7"/><line x1="66.5" y1="72.7" x2="23.4" y2="41.3"/><line x1="33.5" y1="72.7" x2="23.4" y2="41.3"/></svg>
+          <svg class="x-egg__mesh" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><line x1="50.0" y1="20.0" x2="80.0" y2="50.0"/><line x1="71.2" y1="28.8" x2="71.2" y2="71.2"/><line x1="80.0" y1="50.0" x2="50.0" y2="80.0"/><line x1="71.2" y1="71.2" x2="28.8" y2="71.2"/><line x1="50.0" y1="80.0" x2="20.0" y2="50.0"/><line x1="28.8" y1="71.2" x2="28.8" y2="28.8"/><line x1="20.0" y1="50.0" x2="50.0" y2="20.0"/><line x1="28.8" y1="28.8" x2="71.2" y2="28.8"/></svg>
           <svg class="x-egg__lines" id="x-egg-lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
-          <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="22.0" style="left:50.0%;top:22.0%" aria-label="Top dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="1" data-x="76.6" data-y="41.3" style="left:76.6%;top:41.3%" aria-label="Upper right dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="2" data-x="66.5" data-y="72.7" style="left:66.5%;top:72.7%" aria-label="Lower right dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="3" data-x="33.5" data-y="72.7" style="left:33.5%;top:72.7%" aria-label="Lower left dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="4" data-x="23.4" data-y="41.3" style="left:23.4%;top:41.3%" aria-label="Upper left dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="20.0" style="left:50.0%;top:20.0%" aria-label="Top dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="1" data-x="71.2" data-y="28.8" style="left:71.2%;top:28.8%" aria-label="Upper right dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="2" data-x="80.0" data-y="50.0" style="left:80.0%;top:50.0%" aria-label="Right dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="3" data-x="71.2" data-y="71.2" style="left:71.2%;top:71.2%" aria-label="Lower right dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="4" data-x="50.0" data-y="80.0" style="left:50.0%;top:80.0%" aria-label="Bottom dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="5" data-x="28.8" data-y="71.2" style="left:28.8%;top:71.2%" aria-label="Lower left dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="6" data-x="20.0" data-y="50.0" style="left:20.0%;top:50.0%" aria-label="Left dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="7" data-x="28.8" data-y="28.8" style="left:28.8%;top:28.8%" aria-label="Upper left dot" disabled><i></i></button>
           <p class="x-egg__q" id="x-egg-q" aria-hidden="true">?</p>
           <img class="x-egg__sa" id="x-egg-sa" src="mark-light.svg" alt="" aria-hidden="true" />
         </div>
@@ -1477,9 +1479,9 @@
         function later(fn, ms) { var g = gen; timers.push(setTimeout(function () { if (g === gen) fn(); }, ms)); }
         function clearAll() { gen++; timers.forEach(clearTimeout); timers = []; pads.forEach(function (p) { p.classList.remove("is-lit"); }); }
         function say(t, bad) { status.textContent = t; status.classList.toggle("is-bad", !!bad); }
-        function lock(on) { accepting = !on; pads.forEach(function (p) { p.disabled = on; }); }
-        /* Soft marimba: dots clockwise from the top play C, E, G, B, D (Cmaj9) */
-        var NOTES = [523.25, 659.25, 783.99, 987.77, 1174.66];
+        function lock(on) { accepting = !on; pads.forEach(function (p) { p.disabled = on; p.classList.remove("is-lit"); if (document.activeElement === p) p.blur(); }); }
+        /* Soft marimba: 8 dots clockwise from the top play a C major pentatonic run (C D E G A C D E) */
+        var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
         var actx = null;
         var unlocked = false, silentEl = null;
         function silentWav() {
