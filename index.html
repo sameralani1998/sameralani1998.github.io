@@ -700,6 +700,14 @@
       .x-egg__board.is-focus .x-egg__q { opacity: 1; }
       .x-egg__board.is-focus .x-egg__n, .x-egg__board.is-focus .x-egg__lines { opacity: 0; }
       @media (prefers-reduced-motion: reduce) { .x-egg__lines line { animation: none; stroke-dashoffset: 0; } .x-egg__n i { transition: none; } }
+      /* Nodes come into focus as you pass rounds (Samer, Dec 4): blurred and dim in round 1, crisp on the win */
+      .x-egg__n i, .x-egg__mesh { transition: filter 600ms ease, opacity 600ms ease, border-color 120ms ease, transform 120ms ease; }
+      .x-egg__board[data-clar="0"] .x-egg__n i { filter: blur(2.2px); opacity: 0.55; }
+      .x-egg__board[data-clar="1"] .x-egg__n i { filter: blur(1.1px); opacity: 0.75; }
+      .x-egg__board[data-clar="2"] .x-egg__n i { filter: blur(0.4px); opacity: 0.9; }
+      .x-egg__board[data-clar="0"] .x-egg__mesh { opacity: 0.35; }
+      .x-egg__board[data-clar="1"] .x-egg__mesh { opacity: 0.65; }
+      .x-egg__board .x-egg__n.is-lit i { filter: drop-shadow(0 0 8px rgb(224 160 64 / 0.9)); opacity: 1; }
       .x-egg__status { min-height: 2.6em; margin-top: 18px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b3b3b3; }
       .x-egg__status.is-bad { color: var(--x-amber); }
       @media (prefers-reduced-motion: reduce) { .x-egg__b, .x-egg__b svg { transition: none; } .x-egg__board.is-miss { animation: none; } }
@@ -1257,26 +1265,22 @@
       <div class="x-egg__panel">
         <p class="x-label">Secret · 3 rounds</p>
         <button class="x-egg__close" type="button" id="x-egg-close" aria-label="Close">×</button>
-        <h2 id="x-egg-h">Connect the dots</h2>
-        <div class="x-egg__board" id="x-egg-board">
-          <span class="x-egg__b x-egg__b--tl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 70V8H70"/></svg></span>
-          <span class="x-egg__b x-egg__b--tr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></span>
-          <span class="x-egg__b x-egg__b--br" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></span>
-          <span class="x-egg__b x-egg__b--bl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></span>
+        <h2 id="x-egg-h">Connect the nodes</h2>
+        <div class="x-egg__board" id="x-egg-board" data-clar="0">
           <svg class="x-egg__mesh" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><line x1="50.0" y1="20.0" x2="80.0" y2="50.0"/><line x1="71.2" y1="28.8" x2="71.2" y2="71.2"/><line x1="80.0" y1="50.0" x2="50.0" y2="80.0"/><line x1="71.2" y1="71.2" x2="28.8" y2="71.2"/><line x1="50.0" y1="80.0" x2="20.0" y2="50.0"/><line x1="28.8" y1="71.2" x2="28.8" y2="28.8"/><line x1="20.0" y1="50.0" x2="50.0" y2="20.0"/><line x1="28.8" y1="28.8" x2="71.2" y2="28.8"/></svg>
           <svg class="x-egg__lines" id="x-egg-lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
-          <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="20.0" style="left:50.0%;top:20.0%" aria-label="Top dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="1" data-x="71.2" data-y="28.8" style="left:71.2%;top:28.8%" aria-label="Upper right dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="2" data-x="80.0" data-y="50.0" style="left:80.0%;top:50.0%" aria-label="Right dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="3" data-x="71.2" data-y="71.2" style="left:71.2%;top:71.2%" aria-label="Lower right dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="4" data-x="50.0" data-y="80.0" style="left:50.0%;top:80.0%" aria-label="Bottom dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="5" data-x="28.8" data-y="71.2" style="left:28.8%;top:71.2%" aria-label="Lower left dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="6" data-x="20.0" data-y="50.0" style="left:20.0%;top:50.0%" aria-label="Left dot" disabled><i></i></button>
-          <button class="x-egg__n" type="button" data-i="7" data-x="28.8" data-y="28.8" style="left:28.8%;top:28.8%" aria-label="Upper left dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="20.0" style="left:50.0%;top:20.0%" aria-label="Top node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="1" data-x="71.2" data-y="28.8" style="left:71.2%;top:28.8%" aria-label="Upper right node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="2" data-x="80.0" data-y="50.0" style="left:80.0%;top:50.0%" aria-label="Right node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="3" data-x="71.2" data-y="71.2" style="left:71.2%;top:71.2%" aria-label="Lower right node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="4" data-x="50.0" data-y="80.0" style="left:50.0%;top:80.0%" aria-label="Bottom node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="5" data-x="28.8" data-y="71.2" style="left:28.8%;top:71.2%" aria-label="Lower left node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="6" data-x="20.0" data-y="50.0" style="left:20.0%;top:50.0%" aria-label="Left node" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="7" data-x="28.8" data-y="28.8" style="left:28.8%;top:28.8%" aria-label="Upper left node" disabled><i></i></button>
           <p class="x-egg__q" id="x-egg-q" aria-hidden="true">?</p>
           <img class="x-egg__sa" id="x-egg-sa" src="mark-light.svg" alt="" aria-hidden="true" />
         </div>
-        <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the dots connect, then trace the same path.</p>
+        <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the nodes connect, then trace the same path.</p>
       </div>
     </div>
 
@@ -1451,7 +1455,7 @@
       })();
     </script>
     <script>
-      /* Easter egg: "Connect the dots" memory game; win brings the logo brackets into focus */
+      /* Easter egg: "Connect the nodes" memory game; nodes sharpen each round, win shows ? -> = -> SA */
       (function () {
         var openBtn = document.getElementById("x-egg-open");
         var dlg = document.getElementById("x-egg");
@@ -1534,6 +1538,7 @@
 
         function startRound(r) {
           round = r; pos = 0; seq = [];
+          board.dataset.clar = String(r);
           clearLines();
           var N = pads.length;
           /* A path whose every link is a new pair of dots: no edge is ever retraced in either direction */
@@ -1558,6 +1563,7 @@
         function reset() {
           clearAll();
           board.classList.remove("is-focus", "is-miss", "is-sa");
+          board.dataset.clar = "0";
           clearLines();
           q.textContent = "?";
         }
@@ -1570,6 +1576,7 @@
         function win() {
           lock(true);
           say("In focus.");
+          board.dataset.clar = "3";
           board.classList.add("is-focus");
           later(function () { q.textContent = "="; }, 380);
           /* ? -> = -> the SA logo forms inside the converged brackets */
@@ -1645,7 +1652,7 @@
           dlg.hidden = false;
           document.documentElement.style.overflow = "hidden";
           closeBtn.focus();
-          say("Watch the dots connect, then trace the same path.");
+          say("Watch the nodes connect, then trace the same path.");
           later(function () { startRound(0); }, 500);
         }
         function close(won) {
