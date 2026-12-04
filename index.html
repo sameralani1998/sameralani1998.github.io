@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Samer Al-Ani · Clarity for complex business questions</title>
     <meta name="description" content="Samer Al-Ani brings clarity to complex business questions, turning POS, panel and survey data into a clear direction for decisions and strategy." />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-0.4 -0.4 12.8 12.8%22%3E%3Cpath d=%22M0.3,3 V0.3 H3 M9,0.3 H11.7 V3 M11.7,9 V11.7 H9 M3,11.7 H0.3 V9%22 fill=%22none%22 stroke=%22%23E0A040%22 stroke-width=%220.6%22/%3E%3Cg transform=%22translate(1.6,3)%22%3E%3Cpath d=%22M0.7,0 H4 V1 H1 V2.5 H3.3 L4,3.2 V5.3 L3.3,6 H0 V5 H3 V3.5 H0.7 L0,2.8 V0.7 Z%22 fill=%22%2314213D%22/%3E%3Cg transform=%22translate(4.8,0)%22%3E%3Cpath d=%22M0,6 V0.7 L0.7,0 H3.3 L4,0.7 V6 H3 V1 H1 V6 Z%22 fill=%22%2314213D%22 fill-rule=%22evenodd%22/%3E%3Cpath d=%22M1,3 H3 V4 H1 Z%22 fill=%22%2314213D%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-0.4 -0.4 12.8 12.8%22%3E%3Cstyle%3E.l%7Bfill:%2314213D%7D@media (prefers-color-scheme:dark)%7B.l%7Bfill:%23ffffff%7D%7D%3C/style%3E%3Cpath d=%22M0.3,3 V0.3 H3 M9,0.3 H11.7 V3 M11.7,9 V11.7 H9 M3,11.7 H0.3 V9%22 fill=%22none%22 stroke=%22%23E0A040%22 stroke-width=%220.6%22/%3E%3Cg transform=%22translate(1.6,3)%22%3E%3Cpath d=%22M0.7,0 H4 V1 H1 V2.5 H3.3 L4,3.2 V5.3 L3.3,6 H0 V5 H3 V3.5 H0.7 L0,2.8 V0.7 Z%22 class=%22l%22/%3E%3Cg transform=%22translate(4.8,0)%22%3E%3Cpath d=%22M0,6 V0.7 L0.7,0 H3.3 L4,0.7 V6 H3 V1 H1 V6 Z%22 class=%22l%22 fill-rule=%22evenodd%22/%3E%3Cpath d=%22M1,3 H3 V4 H1 Z%22 class=%22l%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -648,7 +648,7 @@
       .x-egg__close:hover { color: var(--x-amber); }
       .x-egg__close:focus-visible, .x-egg__b:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -3px; }
       .x-egg__board { position: relative; width: min(240px, 100%); aspect-ratio: 1; margin: 20px auto 0; touch-action: manipulation; }
-      .x-egg__b { position: absolute; width: 40%; height: 40%; padding: 0; border: 0; background: none; color: var(--x-amber); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1); }
+      .x-egg__b { position: absolute; width: 40%; height: 40%; padding: 0; border: 0; background: none; color: var(--x-amber); pointer-events: none; -webkit-tap-highlight-color: transparent; transition: transform 420ms cubic-bezier(0.65, 0, 0.35, 1); }
       .x-egg__b svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: square; opacity: 0.32; transition: opacity 120ms ease, filter 120ms ease; }
       .x-egg__b.is-lit svg { opacity: 1; filter: drop-shadow(0 0 10px rgb(224 160 64 / 0.85)); }
       .x-egg__b[disabled] { cursor: default; }
@@ -666,7 +666,7 @@
       .x-egg__board.is-miss { animation: x-miss 320ms ease; }
       .x-egg__sa { position: absolute; inset: 9%; width: 82%; height: 82%; opacity: 0; transform: scale(0.7); pointer-events: none; transition: opacity 380ms ease, transform 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
       .x-egg__q { transition: color 200ms ease, opacity 260ms ease, transform 260ms ease; }
-      .x-egg__board.is-sa .x-egg__q { opacity: 0; transform: scale(0.6); }
+      .x-egg__board.is-focus.is-sa .x-egg__q { opacity: 0; transform: scale(0.6); }
       .x-egg__board.is-sa .x-egg__b svg { opacity: 0; transition: opacity 300ms ease 120ms; }
       .x-egg__board.is-sa .x-egg__sa { opacity: 1; transform: scale(1); }
       .x-secret__mark { display: block; width: 56px; height: 56px; margin: 0 0 14px; opacity: 0; }
@@ -682,6 +682,19 @@
       @media (prefers-reduced-motion: reduce) { #x-secret-wrap.is-reward, #x-secret-wrap.is-reward .x-secret::after, .x-secret__mark.is-pop { animation: none; } }
       .x-egg-fly { position: fixed; z-index: 10000; margin: 0; pointer-events: none; transform-origin: 50% 50%; filter: drop-shadow(0 0 14px rgb(224 160 64 / 0.55)); }
       @keyframes x-miss { 0%, 100% { transform: none; } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+      .x-egg__n { position: absolute; z-index: 2; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; transition: opacity 260ms ease; }
+      .x-egg__n i { display: block; width: 14px; height: 14px; background: var(--x-amber); opacity: 0.4; transition: opacity 120ms ease, transform 120ms ease, filter 120ms ease; }
+      .x-egg__n:hover:not([disabled]) i { opacity: 0.7; }
+      .x-egg__n.is-lit i { opacity: 1; transform: scale(1.35); filter: drop-shadow(0 0 8px rgb(224 160 64 / 0.9)); }
+      .x-egg__n[disabled] { cursor: default; }
+      .x-egg__n:focus-visible { outline: 2px solid var(--x-amber); outline-offset: -6px; }
+      .x-egg__lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; transition: opacity 260ms ease; }
+      .x-egg__lines line { stroke: var(--x-amber); stroke-width: 1.6; stroke-linecap: square; stroke-dasharray: 100; stroke-dashoffset: 100; animation: x-link 260ms ease-out forwards; }
+      @keyframes x-link { to { stroke-dashoffset: 0; } }
+      .x-egg__q { opacity: 0; }
+      .x-egg__board.is-focus .x-egg__q { opacity: 1; }
+      .x-egg__board.is-focus .x-egg__n, .x-egg__board.is-focus .x-egg__lines { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { .x-egg__lines line { animation: none; stroke-dashoffset: 0; } .x-egg__n i { transition: none; } }
       .x-egg__status { min-height: 2.6em; margin-top: 18px; font: var(--weight-regular) var(--size-caption)/1.3 var(--x-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b3b3b3; }
       .x-egg__status.is-bad { color: var(--x-amber); }
       @media (prefers-reduced-motion: reduce) { .x-egg__b, .x-egg__b svg { transition: none; } .x-egg__board.is-miss { animation: none; } }
@@ -833,28 +846,28 @@
             <div class="x-flow__body">
             <div class="x-node x-node--ask">
               <p class="x-node__tag">01 · Question</p>
-              <p class="x-node__q">What are we really asking</p>
+              <p class="x-node__q">What are we really asking?</p>
               <ul><li>Frame the right question</li><li>Scope it with the team</li><li>Pick the data that answers it</li></ul>
             </div>
             <div class="x-arrow x-arrow--ask" aria-hidden="true"><i></i></div>
             <div class="x-flow__inputs">
               <div class="x-node">
                 <p class="x-node__tag">02 · POS data</p>
-                <p class="x-node__q">What is being bought</p>
+                <p class="x-node__q">What is being bought?</p>
                 <ul><li>Sales &amp; share</li><li>Price &amp; promo</li><li>Distribution</li></ul>
                 <p class="x-node__src"><span class="x-nw">SPINS · Circana ·</span> <span class="x-nw">Nielsen · Stackline</span></p>
               </div>
               <p class="x-plus" aria-hidden="true">+</p>
               <div class="x-node">
                 <p class="x-node__tag">03 · Panel data</p>
-                <p class="x-node__q">Who is buying it</p>
+                <p class="x-node__q">Who is buying it?</p>
                 <ul><li>Penetration &amp; loyalty</li><li>Switching</li><li>Shopper demographics</li></ul>
                 <p class="x-node__src">Numerator · Circana panel</p>
               </div>
               <p class="x-plus" aria-hidden="true">+</p>
               <div class="x-node">
                 <p class="x-node__tag">04 · Survey data</p>
-                <p class="x-node__q">What shoppers say</p>
+                <p class="x-node__q">What shoppers say.</p>
                 <ul><li>Survey design</li><li>Fielding</li></ul>
                 <p class="x-node__src">Numerator</p>
               </div>
@@ -862,13 +875,13 @@
             <div class="x-merge" aria-hidden="true"><i></i></div>
             <div class="x-node x-node--insight">
               <p class="x-node__tag">05 · Insight</p>
-              <p class="x-node__q">Why it’s happening</p>
+              <p class="x-node__q">Why it’s happening.</p>
               <p>Connect what sells, who buys and what they say.</p>
             </div>
             <div class="x-arrow x-arrow--go" aria-hidden="true"><i></i></div>
             <div class="x-node x-node--out">
               <p class="x-node__tag">06 · Strategy</p>
-              <p class="x-node__q">What should we do about it</p>
+              <p class="x-node__q">What should we do about it?</p>
               <ul><li>Assortment</li><li>Pricing &amp; promo</li><li>Innovation</li><li>Targeting</li></ul>
             </div>
             </div>
@@ -1239,16 +1252,22 @@
       <div class="x-egg__panel">
         <p class="x-label">Secret · 3 rounds</p>
         <button class="x-egg__close" type="button" id="x-egg-close" aria-label="Close">×</button>
-        <h2 id="x-egg-h">Bring it into focus</h2>
+        <h2 id="x-egg-h">Connect the dots</h2>
         <div class="x-egg__board" id="x-egg-board">
-          <button class="x-egg__b x-egg__b--tl" type="button" data-i="0" aria-label="Top-left bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 70V8H70"/></svg></button>
-          <button class="x-egg__b x-egg__b--tr" type="button" data-i="1" aria-label="Top-right bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></button>
-          <button class="x-egg__b x-egg__b--br" type="button" data-i="2" aria-label="Bottom-right bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></button>
-          <button class="x-egg__b x-egg__b--bl" type="button" data-i="3" aria-label="Bottom-left bracket" disabled><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></button>
+          <span class="x-egg__b x-egg__b--tl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M8 70V8H70"/></svg></span>
+          <span class="x-egg__b x-egg__b--tr" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M30 8H92V70"/></svg></span>
+          <span class="x-egg__b x-egg__b--br" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M92 30V92H30"/></svg></span>
+          <span class="x-egg__b x-egg__b--bl" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M70 92H8V30"/></svg></span>
+          <svg class="x-egg__lines" id="x-egg-lines" viewBox="0 0 100 100" aria-hidden="true" focusable="false"></svg>
+          <button class="x-egg__n" type="button" data-i="0" data-x="50.0" data-y="22.0" style="left:50.0%;top:22.0%" aria-label="Top dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="1" data-x="76.6" data-y="41.3" style="left:76.6%;top:41.3%" aria-label="Upper right dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="2" data-x="66.5" data-y="72.7" style="left:66.5%;top:72.7%" aria-label="Lower right dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="3" data-x="33.5" data-y="72.7" style="left:33.5%;top:72.7%" aria-label="Lower left dot" disabled><i></i></button>
+          <button class="x-egg__n" type="button" data-i="4" data-x="23.4" data-y="41.3" style="left:23.4%;top:41.3%" aria-label="Upper left dot" disabled><i></i></button>
           <p class="x-egg__q" id="x-egg-q" aria-hidden="true">?</p>
           <img class="x-egg__sa" id="x-egg-sa" src="mark-light.svg" alt="" aria-hidden="true" />
         </div>
-        <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the corners, then tap them back.</p>
+        <p class="x-egg__status" id="x-egg-status" aria-live="polite">Watch the dots connect, then trace the same path.</p>
       </div>
     </div>
 
@@ -1423,7 +1442,7 @@
       })();
     </script>
     <script>
-      /* Easter egg: Simon-style "Bring it into focus" with the logo's four corner brackets */
+      /* Easter egg: "Connect the dots" memory game; win brings the logo brackets into focus */
       (function () {
         var openBtn = document.getElementById("x-egg-open");
         var dlg = document.getElementById("x-egg");
@@ -1433,7 +1452,18 @@
         var q = document.getElementById("x-egg-q");
         var status = document.getElementById("x-egg-status");
         var wrap = document.getElementById("x-secret-wrap");
-        var pads = [].slice.call(board.querySelectorAll(".x-egg__b"));
+        var pads = [].slice.call(board.querySelectorAll(".x-egg__n"));
+        var linesEl = document.getElementById("x-egg-lines");
+        var last = -1;
+        function link(a, b) {
+          if (a < 0 || a === b) return;
+          var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          l.setAttribute("x1", pads[a].dataset.x); l.setAttribute("y1", pads[a].dataset.y);
+          l.setAttribute("x2", pads[b].dataset.x); l.setAttribute("y2", pads[b].dataset.y);
+          l.setAttribute("pathLength", "100");
+          linesEl.appendChild(l);
+        }
+        function clearLines() { linesEl.textContent = ""; last = -1; }
         var LENGTHS = [3, 4, 5];
         var round = 0, seq = [], pos = 0, accepting = false, gen = 0, timers = [];
 
@@ -1441,8 +1471,8 @@
         function clearAll() { gen++; timers.forEach(clearTimeout); timers = []; pads.forEach(function (p) { p.classList.remove("is-lit"); }); }
         function say(t, bad) { status.textContent = t; status.classList.toggle("is-bad", !!bad); }
         function lock(on) { accepting = !on; pads.forEach(function (p) { p.disabled = on; }); }
-        /* Soft marimba: corners clockwise from top-left play root, 3rd, 5th, 7th of Cmaj7 */
-        var NOTES = [523.25, 659.25, 783.99, 987.77];
+        /* Soft marimba: dots clockwise from the top play C, E, G, B, D (Cmaj9) */
+        var NOTES = [523.25, 659.25, 783.99, 987.77, 1174.66];
         var actx = null;
         var unlocked = false, silentEl = null;
         function silentWav() {
@@ -1491,20 +1521,22 @@
             o.connect(g); g.connect(lp); o.start(t); o.stop(t + pt[2] + 0.05);
           });
         }
-        function flash(i, ms) { mallet(NOTES[i]); pads[i].classList.add("is-lit"); later(function () { pads[i].classList.remove("is-lit"); }, ms); }
+        function flash(i, ms) { mallet(NOTES[i]); link(last, i); last = i; pads[i].classList.add("is-lit"); later(function () { pads[i].classList.remove("is-lit"); }, ms); }
 
         function startRound(r) {
           round = r; pos = 0; seq = [];
-          for (var k = 0; k < LENGTHS[r]; k++) seq.push(Math.floor(Math.random() * 4));
+          clearLines();
+          for (var k = 0; k < LENGTHS[r]; k++) { var n; do { n = Math.floor(Math.random() * pads.length); } while (k && n === seq[k - 1]); seq.push(n); }
           lock(true);
           say("Round " + (r + 1) + " of 3 · Watch");
           var t = 700;
           seq.forEach(function (i) { later(function () { flash(i, 420); }, t); t += 640; });
-          later(function () { lock(false); say("Round " + (r + 1) + " of 3 · Your turn"); }, t);
+          later(function () { clearLines(); lock(false); say("Round " + (r + 1) + " of 3 · Your turn"); }, t + 300);
         }
         function reset() {
           clearAll();
           board.classList.remove("is-focus", "is-miss", "is-sa");
+          clearLines();
           q.textContent = "?";
         }
         function reward() {
@@ -1591,7 +1623,7 @@
           dlg.hidden = false;
           document.documentElement.style.overflow = "hidden";
           closeBtn.focus();
-          say("Watch the corners, then tap them back.");
+          say("Watch the dots connect, then trace the same path.");
           later(function () { startRound(0); }, 500);
         }
         function close(won) {
