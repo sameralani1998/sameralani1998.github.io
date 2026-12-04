@@ -1,0 +1,38 @@
+# Samer Al-Ani
+
+> Consumer and shopper insights analyst with 5+ years in CPG. "I bring clarity to complex questions." Turns POS, panel and survey data into a clear direction for business decisions and strategy. Portfolio: https://sameralani.com/
+
+Relevant searches: consumer insights analyst, shopper insights, CPG / category analyst, market research analyst, senior marketing analyst, pricing and elasticity analyst, insights and strategy consultant, business / data analyst.
+
+## Experience
+- Nordic Naturals (2025–now): Senior Marketing Analyst, pricing & growth. Designed and owns monthly KPI reporting for the executive leadership team; informed a 7% price increase through elasticity analysis and competitive benchmarking; sized the Amazon growth opportunity; led an Omega-3 innovation assessment.
+- SPINS (2024–25): Client Insights Senior Analyst, POS category reviews. 120+ fast-turn projects for 50+ brands; led 80+ scoping calls; built the data story that won one brand placement in 5+ new retailers.
+- Cross Court Analytics (2023): Analyst. Interactive Tableau dashboard of pro squash playstyles (100+ matches, 130,000+ shots), data wrangled in R.
+- Circana (2020–22): Account Associate, consumer panel analytics. Managed 5+ accounts worth $375,000+ a year; co-created a $50,000 consumer cohort analysis; presented 30+ decks.
+- Coca-Cola (Qatar) (2019): Marketing Intern. Campaign case for QJ Storm vs. Mountain Dew.
+
+## How I work
+Question (What are we really asking?) → POS data (What is being bought?) + Panel data (Who is buying it?) + Survey data (What do shoppers say?) → Insight (Why is it happening?) → Strategy (What should we do about it?).
+
+## Toolkit
+- Data: Circana, NielsenIQ, SPINS (POS); Numerator & Circana panel; Stackline (Amazon)
+- Analysis: category & shopper insights, pricing & elasticity, growth sizing, source of volume, household penetration, survey design & fielding
+- Tools: Excel, PowerPoint, think-cell, Tableau, Power BI, SQL, GenAI (Copilot, Gemini)
+- Leadership: training & coaching, vendor management, executive reporting
+
+## Work samples
+- [Monthly Market Performance Report](https://sameralani.com/Monthly-Market-Performance-Report-Samer-Al-Ani.pdf): executive KPI report, anonymized
+- [Plant-Based Yogurt: Category Opportunity for Retailer X](https://sameralani.com/Plant-Based-Yogurt-Case-Samer-Al-Ani.pdf): category analytics case, anonymized
+- [Cross Court Analytics: Pro Squash Playstyle Dashboard](https://www.linkedin.com/feed/update/urn:li:activity:7131772596202692608/): Tableau dashboard
+- [Case Analysis: QJ Storm — Coca-Cola](https://sameralani.com/QJ-Storm-Coca-Cola-Case-Samer-Al-Ani.pdf): 2019 marketing case
+
+## Education & certificates
+- Carnegie Mellon University: BSc in Business Administration, Minor in English Studies (May 2020)
+- MIT Sloan: Artificial Intelligence: Implications for Business Strategy (2024)
+- LinkedIn Learning: SQL Essential Training (2024)
+- Google Data Analytics Professional Certificate (2022)
+- Apple Search Ads Certification (2024)
+
+## Contact
+- [Resume (PDF)](https://sameralani.com/Samer-Al-Ani-Resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/sameralani)
