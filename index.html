@@ -1399,10 +1399,10 @@
         });
         var contact = document.getElementById("contact");
         if (contact) setup(contact, contact.querySelector(":scope > .x-label"));
-        /* Samer, Dec 3: sections 01-07 start collapsed on page load (Contact and About stay open) */
+        /* Samer, Dec 3-4: sections 01-08 (incl. Contact) start collapsed on page load; About stays open */
         groups.forEach(function (g) {
           var lab = g.section.querySelector(".x-label");
-          if (lab && /^0[1-7]\s*\//.test(lab.textContent.trim())) set(g, false, false);
+          if (lab && /^0[1-8]\s*\//.test(lab.textContent.trim())) set(g, false, false);
         });
 
         function reveal(hash) {
@@ -1687,7 +1687,7 @@
         var raf = 0, last = 0, running = false, pSm = 0, spawnAcc = 0;
         var baseN = 0, age = 0, GROW = 240, MAXX = 3; /* grows to 3x the starting nodes over ~4 min of viewing */
         function target() { return Math.round(baseN * Math.min(MAXX, 1 + (MAXX - 1) * age / GROW)); }
-        function addNode(f) { nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28, f: f }); }
+        function addNode(f) { nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 10, vy: (Math.random() - 0.5) * 10, ph: Math.random() * 6.28, f: f, hub: Math.random() < 0.14 }); }
         var A = "224,160,64", S = "255,226,160";
 
         function sprite(rgb, size) {
@@ -1752,7 +1752,7 @@
           if (nodes.length < target()) addNode(0);
           var growth = nodes.length / Math.max(1, baseN);
           var dist = (55 + 125 * p) * scale;
-          var linkA = (0.12 + 0.6 * p) * Math.pow(growth, -0.35);
+          var linkA = (0.32 + 0.45 * p) * Math.pow(growth, -0.35);
           var nodeA = 0.3 + 0.7 * p;
           var haloR = (14 - 10 * p) * Math.max(0.8, scale);
           var core = 1.1 + 0.7 * p;
@@ -1781,21 +1781,21 @@
           }
 
           var t = now / 1000;
-          var hA = nodeA * (0.55 - 0.3 * p);
+          /* Network-graph nodes, not stars (Samer, Dec 4): no glow or twinkle; crisp square data points, plus ringed hub nodes */
+          var sq = 1.6 + 0.6 * p, ring = 4.2 + 1.4 * p;
+          ctx.lineWidth = 1.2;
           for (i = 0; i < nodes.length; i++) {
-            ctx.globalAlpha = hA * nodes[i].f;
-            var hr = haloR * (0.85 + 0.15 * Math.sin(t * 0.8 + nodes[i].ph));
-            ctx.drawImage(halo, nodes[i].x - hr, nodes[i].y - hr, hr * 2, hr * 2);
-          }
-          ctx.globalAlpha = 1;
-          ctx.fillStyle = "rgba(" + A + "," + nodeA.toFixed(3) + ")";
-          ctx.beginPath();
-          for (i = 0; i < nodes.length; i++) { if (nodes[i].f < 1) continue; ctx.moveTo(nodes[i].x + core, nodes[i].y); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); }
-          ctx.fill();
-          for (i = 0; i < nodes.length; i++) {
-            if (nodes[i].f >= 1) continue;
-            ctx.globalAlpha = nodes[i].f;
-            ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, core, 0, 6.2832); ctx.fill();
+            var nd = nodes[i];
+            ctx.globalAlpha = nodeA * nd.f;
+            if (nd.hub) {
+              ctx.strokeStyle = "rgb(" + A + ")";
+              ctx.beginPath(); ctx.arc(nd.x, nd.y, ring, 0, 6.2832); ctx.stroke();
+              ctx.fillStyle = "rgb(" + A + ")";
+              ctx.fillRect(nd.x - sq, nd.y - sq, sq * 2, sq * 2);
+            } else {
+              ctx.fillStyle = "rgb(" + A + ")";
+              ctx.fillRect(nd.x - sq, nd.y - sq, sq * 2, sq * 2);
+            }
           }
           ctx.globalAlpha = 1;
 
@@ -1823,11 +1823,8 @@
             ctx.strokeStyle = "rgba(" + S + "," + (0.5 * fade).toFixed(3) + ")";
             ctx.lineWidth = 1.2;
             ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
-            ctx.globalAlpha = 0.6 + 0.4 * fade;
-            ctx.drawImage(spark, x - 7, y - 7, 14, 14);
-            ctx.globalAlpha = 1;
             ctx.fillStyle = "rgba(" + S + ",0.95)";
-            ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 6.2832); ctx.fill();
+            ctx.fillRect(x - 1.8, y - 1.8, 3.6, 3.6);
           }
         }
 
