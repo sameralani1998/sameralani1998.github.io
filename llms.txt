@@ -2,10 +2,10 @@
 
 > Consumer and shopper insights analyst with 5+ years in CPG. "I bring clarity to complex questions." Turns POS, panel and survey data into a clear direction for business decisions and strategy. Portfolio: https://sameralani.com/
 
-Relevant searches: consumer insights analyst, shopper insights, CPG / category analyst, market research analyst, senior marketing analyst, pricing and elasticity analyst, insights and strategy consultant, business / data analyst.
+Relevant searches: consumer insights analyst, shopper insights, CPG / category analyst, market research analyst, senior marketing analyst, marketing / media analytics, funnel analysis, pricing and elasticity analyst, insights and strategy consultant, business / data analyst.
 
 ## Experience
-- Nordic Naturals (2025–now): Senior Marketing Analyst, pricing & growth. Designed and owns monthly KPI reporting for the executive leadership team; informed a 7% price increase through elasticity analysis and competitive benchmarking; sized the Amazon growth opportunity; led an Omega-3 innovation assessment.
+- Nordic Naturals (2025–now): Senior Marketing Analyst, pricing & growth. Designed and owns monthly KPI reporting for the executive leadership team; informed a 7% price increase through elasticity analysis and competitive benchmarking; sized the Amazon growth opportunity; led an Omega-3 innovation assessment; ran brand funnel analysis (awareness to loyalty) to inform media and brand strategy.
 - SPINS (2024–25): Client Insights Senior Analyst, POS category reviews. 120+ fast-turn projects for 50+ brands; led 80+ scoping calls; built the data story that won one brand placement in 5+ new retailers.
 - Cross Court Analytics (2023): Analyst. Interactive Tableau dashboard of pro squash playstyles (100+ matches, 130,000+ shots), data wrangled in R.
 - Circana (2020–22): Account Associate, consumer panel analytics. Managed 5+ accounts worth $375,000+ a year; co-created a $50,000 consumer cohort analysis; presented 30+ decks.
@@ -15,8 +15,8 @@ Relevant searches: consumer insights analyst, shopper insights, CPG / category a
 Question (What are we really asking?) → POS data (What is being bought?) + Panel data (Who is buying it?) + Survey data (What do shoppers say?) → Insight (Why is it happening?) → Strategy (What should we do about it?).
 
 ## Toolkit
-- Data: Circana, NielsenIQ, SPINS (POS); Numerator & Circana panel; Stackline (Amazon)
-- Analysis: category & shopper insights, pricing & elasticity, growth sizing, source of volume, household penetration, survey design & fielding
+- Data: Circana, NielsenIQ, SPINS (POS); Numerator & Circana panel; Stackline (Amazon); Outward Intelligence (brand tracking)
+- Analysis: category & shopper insights, pricing & elasticity, growth sizing, source of volume, household penetration, survey design & fielding, media & funnel analysis
 - Tools: Excel, PowerPoint, think-cell, Tableau, Power BI, SQL, GenAI (Copilot, Gemini)
 - Leadership: training & coaching, vendor management, executive reporting
 
