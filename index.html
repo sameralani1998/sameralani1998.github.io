@@ -1723,16 +1723,13 @@
           return "data:audio/wav;base64," + btoa(bin);
         }
         function audio() {
-          if (actx && actx.state === "closed") actx = null;
           if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
-          if (actx.state !== "running" && actx.resume) { try { var rp = actx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {} }
+          if (actx.state !== "running" && actx.resume) actx.resume();
           return actx;
         }
         /* Call inside a tap: unlocks audio on iPhone/Android and lets it play with the ringer switch on silent */
         function unlockAudio() {
-          /* Phone-only tricks (silent switch, iOS unlock); desktop browsers just need the context resumed in the click */
-          var touch = (navigator.maxTouchPoints || 0) > 0 || "ontouchstart" in window;
-          if (touch) { try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
+          try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
           var c = audio(); if (!c) return;
           if (unlocked) return;
           unlocked = true;
@@ -1740,18 +1737,13 @@
             var src = c.createBufferSource(); src.buffer = c.createBuffer(1, 1, 22050);
             src.connect(c.destination); (src.start ? src.start(0) : src.noteOn(0));
           } catch (e) {}
-          if (touch && !silentEl) try {
+          try {
             silentEl = new Audio(silentWav()); silentEl.setAttribute("playsinline", ""); silentEl.loop = true; silentEl.volume = 0.01;
             var pr = silentEl.play(); if (pr && pr.catch) pr.catch(function () {});
           } catch (e) {}
         }
         function mallet(freq, vol, when) {
           var c = audio(); if (!c) return;
-          /* A context still waking (common on desktop Chrome/Safari) plays the note once it is running */
-          if (c.state !== "running" && c.resume) { c.resume().then(function () { strike(c, freq, vol, when); }, function () {}); return; }
-          strike(c, freq, vol, when);
-        }
-        function strike(c, freq, vol, when) {
           var t = c.currentTime + (when || 0);
           var out = c.createGain(); out.gain.value = vol || 0.16;
           var lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600;
