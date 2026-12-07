@@ -17,7 +17,7 @@ Question (What are we really asking?) → POS data (What is being bought?) + Pan
 ## Toolkit
 - Data: Circana, NielsenIQ, SPINS (POS); Numerator & Circana panel; Stackline (Amazon); Outward Intelligence (brand tracking)
 - Analysis: category & shopper insights, pricing & elasticity, growth sizing, source of volume, household penetration, survey design & fielding, media & funnel analysis
-- Tools: Excel, PowerPoint, think-cell, Tableau, Power BI, SQL, GenAI (Copilot, Gemini)
+- Tools: Excel, PowerPoint, think-cell, Tableau, Power BI, SQL, R, SPSS, GenAI (Copilot, Gemini)
 - Leadership: training & coaching, vendor management, executive reporting
 
 ## Work samples
